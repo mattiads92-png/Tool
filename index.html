@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>MonDì</title>
 
     <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
     <link rel="manifest" href="manifest.json">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
@@ -26,287 +26,345 @@
         body {
             font-family: 'Outfit', sans-serif;
             -webkit-tap-highlight-color: transparent;
-            background-color: #f8fafc;
+            background: linear-gradient(180deg, #fff5f7 0%, #f8fafc 40%, #f1f5f9 100%);
         }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .sheet-enter {
+            animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes sheetUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
-<body class="text-slate-800 h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden relative bg-slate-50">
+<body class="text-slate-800 h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden relative">
 
     <!-- SCHERMATA PIN -->
-    <div id="auth-screen" class="w-full h-full px-6 flex flex-col items-center text-center z-50 absolute inset-0 justify-center bg-white transition-opacity duration-300">
-        <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-400 to-indigo-500 shadow-xl mb-6 flex items-center justify-center text-white text-4xl font-black">
+    <div id="auth-screen" class="w-full h-full px-6 flex flex-col items-center text-center z-50 absolute inset-0 justify-center bg-gradient-to-b from-rose-50 via-white to-indigo-50/40 transition-opacity duration-300">
+        <div class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-rose-400 via-pink-500 to-indigo-500 shadow-xl shadow-rose-200 mb-6 flex items-center justify-center text-white text-4xl font-black">
             M
         </div>
-        <h1 class="font-black text-4xl mb-2 text-slate-900 tracking-tight">MonDì</h1>
-        <p class="text-sm text-slate-400 mb-8 font-medium">Inserisci il PIN per accedere</p>
-        <input type="password" id="pin-input" class="w-full max-w-xs text-center text-4xl tracking-[0.5em] py-4 rounded-2xl border border-slate-200 mb-5 outline-none focus:border-rose-400 text-slate-900 shadow-sm" maxlength="4" placeholder="••••" inputmode="numeric">
-        <button id="btn-verify-pin" class="w-full max-w-xs py-4 bg-slate-900 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition text-lg">
-            Sblocca
+        <h1 class="font-black text-4xl mb-1.5 text-slate-900 tracking-tight">MonDì</h1>
+        <p class="text-sm text-slate-400 mb-8 font-medium">Inserisci il PIN per continuare</p>
+        <input type="password" id="pin-input" class="w-full max-w-xs text-center text-4xl tracking-[0.5em] py-4 rounded-2xl border border-slate-200 bg-white mb-5 outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100 text-slate-900 shadow-sm transition" maxlength="4" placeholder="••••" inputmode="numeric">
+        <button id="btn-verify-pin" class="w-full max-w-xs py-4 bg-slate-900 text-white font-bold rounded-2xl shadow-lg shadow-slate-300 active:scale-95 transition text-base">
+            Sblocca App
         </button>
     </div>
 
     <!-- APP PRINCIPALE -->
-    <div id="app-screen" class="hidden w-full h-full flex-col max-w-md md:max-w-2xl mx-auto relative bg-slate-50 overflow-hidden shadow-xl">
+    <div id="app-screen" class="hidden w-full h-full flex-col max-w-md md:max-w-xl mx-auto relative bg-[#faf9fc] overflow-hidden md:shadow-2xl md:border-x md:border-slate-200/70">
 
         <!-- HEADER -->
-        <header class="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-20">
+        <header class="px-5 py-3.5 border-b border-slate-100/90 flex justify-between items-center glass-header sticky top-0 z-20 shrink-0">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-400 to-indigo-500 text-white font-black flex items-center justify-center shadow-sm">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 to-indigo-500 text-white font-black flex items-center justify-center shadow-md shadow-rose-100 text-lg">
                     M
                 </div>
                 <div>
-                    <h2 id="section-title" class="font-black text-xl tracking-tight text-slate-900 leading-none">Crescita</h2>
+                    <div class="flex items-center gap-2">
+                        <h2 id="section-title" class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">Crescita</h2>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400" title="Sincronizzato"></span>
+                    </div>
                     <span id="header-subtitle" class="text-[11px] font-semibold text-slate-400">MonDì</span>
                 </div>
             </div>
-            <button onclick="toggleSettings()" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 text-slate-600 flex items-center justify-center active:scale-90 transition">
-                <i class="fas fa-cog"></i>
+            <button onclick="toggleSettings()" class="w-10 h-10 rounded-2xl bg-white border border-slate-200/80 text-slate-600 flex items-center justify-center shadow-sm active:scale-90 transition">
+                <i class="fas fa-sliders"></i>
             </button>
         </header>
 
         <!-- ==================== 1. SEZIONE CRESCITA ==================== -->
-        <main id="section-growth" class="flex-1 overflow-y-auto pb-28 hide-scrollbar p-4 space-y-4">
+        <main id="section-growth" class="flex-1 overflow-y-auto pb-36 hide-scrollbar p-4 space-y-4">
 
             <!-- CARD PROFILO BIMBA -->
-            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100">
-                <div class="flex justify-between items-start mb-3">
+            <div class="bg-gradient-to-br from-white to-rose-50/50 p-4 rounded-3xl shadow-sm border border-rose-100/80">
+                <div class="flex justify-between items-start mb-3.5">
                     <div>
-                        <div class="text-[10px] font-bold uppercase tracking-widest text-rose-500">Profilo</div>
-                        <h3 id="profile-name-display" class="font-black text-xl text-slate-900">Imposta dati nascita</h3>
-                        <p id="profile-age-display" class="text-xs font-semibold text-slate-400 mt-0.5">Tocca l'icona a destra per iniziare</p>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-rose-500 bg-rose-50 px-2.5 py-0.5 rounded-full">
+                            <i class="fas fa-sparkles text-[9px]"></i> Profilo
+                        </span>
+                        <h3 id="profile-name-display" class="font-black text-2xl text-slate-900 mt-1 leading-tight">Imposta dati nascita</h3>
+                        <p id="profile-age-display" class="text-xs font-semibold text-slate-500 mt-0.5">Tocca la matita per inserire data e peso alla nascita</p>
                     </div>
-                    <button onclick="openProfileModal()" class="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center active:scale-90 transition">
-                        <i class="fas fa-pen text-sm"></i>
+                    <button onclick="openProfileModal()" class="w-10 h-10 rounded-2xl bg-white border border-rose-100 text-rose-500 shadow-sm flex items-center justify-center active:scale-90 transition">
+                        <i class="fas fa-pen text-xs"></i>
                     </button>
                 </div>
-                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-50">
-                    <div class="bg-slate-50 p-3 rounded-2xl">
-                        <div class="text-[10px] font-bold text-slate-400 uppercase">Ultimo Peso</div>
-                        <div id="latest-weight" class="text-xl font-black text-slate-900 mt-0.5">--</div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/90 p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Ultimo Peso</span>
+                            <i class="fas fa-weight-scale text-rose-400 text-xs"></i>
+                        </div>
+                        <div id="latest-weight" class="text-xl font-black text-slate-900 mt-1">--</div>
+                        <div id="delta-weight" class="text-[11px] font-semibold text-slate-400 mt-0.5">Alla nascita: --</div>
                     </div>
-                    <div class="bg-slate-50 p-3 rounded-2xl">
-                        <div class="text-[10px] font-bold text-slate-400 uppercase">Ultima Lunghezza</div>
-                        <div id="latest-length" class="text-xl font-black text-slate-900 mt-0.5">--</div>
+                    <div class="bg-white/90 p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Lunghezza</span>
+                            <i class="fas fa-ruler-vertical text-indigo-400 text-xs"></i>
+                        </div>
+                        <div id="latest-length" class="text-xl font-black text-slate-900 mt-1">--</div>
+                        <div id="delta-length" class="text-[11px] font-semibold text-slate-400 mt-0.5">Alla nascita: --</div>
                     </div>
                 </div>
             </div>
 
+            <!-- AVVISO DATA DI NASCITA MANCANTE -->
+            <div id="dob-warning" class="hidden bg-amber-50 border border-amber-200/80 text-amber-800 px-4 py-3 rounded-2xl text-xs font-medium flex items-center justify-between gap-3">
+                <span><i class="fas fa-circle-info mr-1.5"></i>Imposta la <b>data di nascita</b> per allineare le pesate sulle curve OMS.</span>
+                <button onclick="openProfileModal()" class="shrink-0 bg-amber-500 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] active:scale-95 transition">Imposta</button>
+            </div>
+
             <!-- CARD GRAFICO -->
-            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 space-y-3">
-                <div class="flex justify-between items-center gap-2">
-                    <div class="flex bg-slate-100 p-1 rounded-xl flex-1">
-                        <button id="metric-weight" onclick="setChartMetric('weight')" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm transition">Peso (kg)</button>
-                        <button id="metric-length" onclick="setChartMetric('length')" class="flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-500 transition">Lunghezza (cm)</button>
+            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex bg-slate-100/90 p-1 rounded-2xl flex-1">
+                        <button id="metric-weight" onclick="setChartMetric('weight')" class="flex-1 py-2 text-xs font-bold rounded-xl bg-white text-rose-600 shadow-sm transition">
+                            <i class="fas fa-weight-scale mr-1"></i>Peso (kg)
+                        </button>
+                        <button id="metric-length" onclick="setChartMetric('length')" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition">
+                            <i class="fas fa-ruler-vertical mr-1"></i>Lunghezza (cm)
+                        </button>
                     </div>
                 </div>
 
                 <!-- FILTRI PERIODO -->
-                <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1">
-                    <button onclick="setChartRange('6w')" id="range-6w" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">6 Sett.</button>
-                    <button onclick="setChartRange('3m')" id="range-3m" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">3 Mesi</button>
-                    <button onclick="setChartRange('1y')" id="range-1y" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">1 Anno</button>
-                    <button onclick="setChartRange('all')" id="range-all" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap transition">Tutto</button>
-                    <button onclick="toggleCustomRange()" id="range-custom" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition"><i class="fas fa-calendar-alt mr-1"></i>Date</button>
+                <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-0.5">
+                    <button onclick="setChartRange('6w')" id="range-6w" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap transition">6 Sett.</button>
+                    <button onclick="setChartRange('3m')" id="range-3m" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">3 Mesi</button>
+                    <button onclick="setChartRange('1y')" id="range-1y" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">1 Anno</button>
+                    <button onclick="setChartRange('2y')" id="range-2y" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">2 Anni</button>
+                    <button onclick="setChartRange('all')" id="range-all" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition">Tutto</button>
+                    <button onclick="toggleCustomRange()" id="range-custom" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition"><i class="fas fa-calendar-alt mr-1"></i>Date</button>
                 </div>
 
-                <div id="custom-range-box" class="hidden grid grid-cols-2 gap-2 pt-1">
+                <div id="custom-range-box" class="hidden grid grid-cols-2 gap-2.5 bg-slate-50 p-2.5 rounded-2xl border border-slate-100">
                     <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase block">Dal</label>
-                        <input type="date" id="filter-from" onchange="renderGrowthChart()" class="w-full p-2 text-xs font-bold rounded-xl border border-slate-200 outline-none">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Dal</label>
+                        <input type="date" id="filter-from" onchange="renderGrowthChart()" class="w-full p-2 text-xs font-bold rounded-xl border border-slate-200 bg-white outline-none">
                     </div>
                     <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase block">Al</label>
-                        <input type="date" id="filter-to" onchange="renderGrowthChart()" class="w-full p-2 text-xs font-bold rounded-xl border border-slate-200 outline-none">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Al</label>
+                        <input type="date" id="filter-to" onchange="renderGrowthChart()" class="w-full p-2 text-xs font-bold rounded-xl border border-slate-200 bg-white outline-none">
                     </div>
                 </div>
 
-                <div class="relative h-64 w-full">
+                <!-- CANVAS GRAFICO -->
+                <div class="relative h-72 w-full">
                     <canvas id="growthChart"></canvas>
                 </div>
-                <p class="text-[10px] text-slate-400 text-center font-medium">
-                    Fascia grigia: riferimento OMS femmine (15°–85° percentile, linea tratteggiata = 50° mediana) fino a 5 anni.
-                </p>
+
+                <!-- LEGENDA CHIARA -->
+                <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2 border-t border-slate-50 text-[11px] font-semibold text-slate-500">
+                    <span class="flex items-center gap-1.5">
+                        <span id="legend-real-dot" class="w-3 h-1 rounded-full bg-rose-500 inline-block"></span>
+                        Misurazioni
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-3.5 border-t-2 border-dashed border-slate-500 inline-block"></span>
+                        Media OMS (50°)
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-3 h-2.5 rounded-sm bg-slate-300/60 inline-block"></span>
+                        Fascia 15°–85°
+                    </span>
+                    <span id="legend-expected-item" class="hidden flex items-center gap-1.5">
+                        <span class="w-3.5 border-t-2 border-dotted border-emerald-500 inline-block"></span>
+                        Attesa da nascita
+                    </span>
+                </div>
             </div>
 
             <!-- STORICO MISURAZIONI -->
             <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100">
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Storico Misurazioni</h3>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Storico Misurazioni</h3>
+                    <span id="measurements-count" class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">0</span>
+                </div>
                 <div id="measurements-list" class="space-y-2.5"></div>
             </div>
-
-            <button onclick="openMeasureModal()" class="fixed bottom-24 right-5 w-14 h-14 bg-rose-500 text-white rounded-2xl shadow-lg flex items-center justify-center text-xl z-20 active:scale-95 transition">
-                <i class="fas fa-plus"></i>
-            </button>
         </main>
 
         <!-- ==================== 2. SEZIONE AGENDA ==================== -->
-        <main id="section-agenda" class="hidden flex-1 overflow-y-auto pb-28 hide-scrollbar p-4 space-y-4">
+        <main id="section-agenda" class="hidden flex-1 overflow-y-auto pb-36 hide-scrollbar p-4 space-y-4">
             <div class="flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100">
-                <button id="btn-agenda-upcoming" onclick="setAgendaFilter('upcoming')" class="flex-1 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition">Prossimi</button>
-                <button id="btn-agenda-past" onclick="setAgendaFilter('past')" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition">Passati</button>
+                <button id="btn-agenda-upcoming" onclick="setAgendaFilter('upcoming')" class="flex-1 py-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm transition">Prossimi</button>
+                <button id="btn-agenda-past" onclick="setAgendaFilter('past')" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition">Passati</button>
             </div>
 
             <div id="agenda-list" class="space-y-3"></div>
-
-            <button onclick="openAgendaModal()" class="fixed bottom-24 right-5 w-14 h-14 bg-indigo-600 text-white rounded-2xl shadow-lg flex items-center justify-center text-xl z-20 active:scale-95 transition">
-                <i class="fas fa-plus"></i>
-            </button>
         </main>
 
         <!-- ==================== 3. SEZIONE CHECKLIST ==================== -->
-        <main id="section-todo" class="hidden flex-1 overflow-y-auto pb-28 hide-scrollbar p-4 space-y-4">
+        <main id="section-todo" class="hidden flex-1 overflow-y-auto pb-36 hide-scrollbar p-4 space-y-4">
             <div class="flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100">
-                <button id="btn-todo-active" onclick="setTodoFilter(false)" class="flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white transition">Da fare</button>
-                <button id="btn-todo-done" onclick="setTodoFilter(true)" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition">Completate</button>
+                <button id="btn-todo-active" onclick="setTodoFilter(false)" class="flex-1 py-2.5 text-xs font-bold rounded-xl bg-emerald-600 text-white shadow-sm transition">Da fare</button>
+                <button id="btn-todo-done" onclick="setTodoFilter(true)" class="flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition">Completate</button>
             </div>
 
             <div id="todo-list" class="space-y-2.5"></div>
-
-            <button onclick="openTodoModal()" class="fixed bottom-24 right-5 w-14 h-14 bg-emerald-600 text-white rounded-2xl shadow-lg flex items-center justify-center text-xl z-20 active:scale-95 transition">
-                <i class="fas fa-plus"></i>
-            </button>
         </main>
 
+        <!-- PULSANTE AGGIUNGI UNICO E ADATTIVO (ANCORATO DENTRO L'APP) -->
+        <button id="main-fab" onclick="handleFabClick()" class="absolute bottom-24 right-4 z-30 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-lg shadow-rose-300/60 active:scale-95 transition-all">
+            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">
+                <i class="fas fa-plus"></i>
+            </span>
+            <span id="fab-label">Misurazione</span>
+        </button>
+
         <!-- BOTTOM NAVIGATION -->
-        <nav class="fixed bottom-0 left-0 right-0 max-w-md md:max-w-2xl mx-auto bg-white border-t border-slate-100 h-20 flex items-center justify-around px-4 z-30">
-            <button onclick="switchTab('growth')" id="tab-growth" class="flex flex-col items-center gap-1 text-rose-500 transition">
-                <i class="fas fa-chart-line text-xl"></i>
-                <span class="text-[10px] font-bold uppercase">Crescita</span>
+        <nav class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-100 h-20 flex items-center justify-around px-3 z-30">
+            <button onclick="switchTab('growth')" id="tab-growth" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl bg-rose-50 text-rose-600 transition-all">
+                <i class="fas fa-chart-line text-lg"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide">Crescita</span>
             </button>
-            <button onclick="switchTab('agenda')" id="tab-agenda" class="flex flex-col items-center gap-1 text-slate-400 transition">
-                <i class="fas fa-calendar-check text-xl"></i>
-                <span class="text-[10px] font-bold uppercase">Agenda</span>
+            <button onclick="switchTab('agenda')" id="tab-agenda" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 transition-all">
+                <i class="fas fa-calendar-check text-lg"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide">Agenda</span>
             </button>
-            <button onclick="switchTab('todo')" id="tab-todo" class="flex flex-col items-center gap-1 text-slate-400 transition">
-                <i class="fas fa-list-check text-xl"></i>
-                <span class="text-[10px] font-bold uppercase">Checklist</span>
+            <button onclick="switchTab('todo')" id="tab-todo" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 transition-all">
+                <i class="fas fa-list-check text-lg"></i>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide">Checklist</span>
             </button>
         </nav>
 
         <!-- ==================== MODALE PROFILO NASCITA ==================== -->
-        <div id="profile-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+        <div id="profile-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[60] hidden items-end sm:items-center justify-center sm:p-4">
+            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto sm:hidden"></div>
                 <div class="flex justify-between items-center">
                     <h3 class="font-black text-xl text-slate-900">Dati alla Nascita</h3>
-                    <button onclick="closeModal('profile-modal')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                    <button onclick="closeModal('profile-modal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fas fa-times"></i></button>
                 </div>
                 <div class="space-y-3">
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Nome</label>
-                        <input type="text" id="prof-name" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="Es. Sofia">
+                        <input type="text" id="prof-name" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. Sofia">
                     </div>
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Data di nascita</label>
-                        <input type="date" id="prof-dob" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none">
+                        <input type="date" id="prof-dob" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso nascita (kg)</label>
-                            <input type="number" step="0.005" id="prof-weight" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="3.250">
+                            <input type="number" step="0.005" inputmode="decimal" id="prof-weight" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="3.250">
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lunghezza (cm)</label>
-                            <input type="number" step="0.1" id="prof-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="50.0">
+                            <input type="number" step="0.1" inputmode="decimal" id="prof-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="50.0">
                         </div>
                     </div>
                 </div>
-                <button onclick="saveProfile()" class="w-full py-3.5 bg-rose-500 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Profilo</button>
+                <button onclick="saveProfile()" class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Profilo</button>
             </div>
         </div>
 
         <!-- ==================== MODALE MISURAZIONE ==================== -->
-        <div id="measure-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+        <div id="measure-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[60] hidden items-end sm:items-center justify-center sm:p-4">
+            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto sm:hidden"></div>
                 <div class="flex justify-between items-center">
                     <h3 id="measure-modal-title" class="font-black text-xl text-slate-900">Nuova Misurazione</h3>
-                    <button onclick="closeModal('measure-modal')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                    <button onclick="closeModal('measure-modal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fas fa-times"></i></button>
                 </div>
                 <input type="hidden" id="meas-id">
                 <div class="space-y-3">
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Data</label>
-                        <input type="date" id="meas-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none">
+                        <input type="date" id="meas-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg)</label>
-                            <input type="number" step="0.005" id="meas-weight" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="Es. 3.650">
+                            <input type="number" step="0.005" inputmode="decimal" id="meas-weight" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. 3.650">
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lunghezza (cm)</label>
-                            <input type="number" step="0.1" id="meas-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="Es. 52.5">
+                            <input type="number" step="0.1" inputmode="decimal" id="meas-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. 52.5">
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Note (opzionale)</label>
-                        <input type="text" id="meas-note" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none" placeholder="Es. Controllo pediatra">
+                        <input type="text" id="meas-note" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none focus:border-rose-400" placeholder="Es. Controllo pediatra">
                     </div>
                 </div>
-                <div class="flex gap-3 pt-2">
+                <div class="flex gap-3 pt-1">
                     <button id="btn-delete-meas" onclick="deleteMeasurement()" class="hidden px-5 py-3.5 bg-red-50 text-red-600 rounded-2xl active:scale-95 transition"><i class="fas fa-trash"></i></button>
-                    <button onclick="saveMeasurement()" class="flex-1 py-3.5 bg-rose-500 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva</button>
+                    <button onclick="saveMeasurement()" class="flex-1 py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Misurazione</button>
                 </div>
             </div>
         </div>
 
         <!-- ==================== MODALE APPUNTAMENTO ==================== -->
-        <div id="agenda-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+        <div id="agenda-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[60] hidden items-end sm:items-center justify-center sm:p-4">
+            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto sm:hidden"></div>
                 <div class="flex justify-between items-center">
                     <h3 id="agenda-modal-title" class="font-black text-xl text-slate-900">Nuovo Appuntamento</h3>
-                    <button onclick="closeModal('agenda-modal')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                    <button onclick="closeModal('agenda-modal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fas fa-times"></i></button>
                 </div>
                 <input type="hidden" id="ag-id">
                 <div class="space-y-3">
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Titolo</label>
-                        <input type="text" id="ag-title" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="Es. Bilancio di salute / Vaccino">
+                        <input type="text" id="ag-title" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-indigo-400" placeholder="Es. Bilancio di salute / Vaccino">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Data</label>
-                            <input type="date" id="ag-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none">
+                            <input type="date" id="ag-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-indigo-400">
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Ora</label>
-                            <input type="time" id="ag-time" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none">
+                            <input type="time" id="ag-time" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-indigo-400">
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Luogo (opzionale)</label>
-                        <input type="text" id="ag-place" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none" placeholder="Es. Studio Pediatra / ASL">
+                        <input type="text" id="ag-place" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none focus:border-indigo-400" placeholder="Es. Studio Pediatra / ASL">
                     </div>
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Note / Domande</label>
-                        <textarea id="ag-notes" rows="3" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none resize-none" placeholder="Cose da portare o chiedere..."></textarea>
+                        <textarea id="ag-notes" rows="3" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none resize-none focus:border-indigo-400" placeholder="Cose da portare o chiedere..."></textarea>
                     </div>
                 </div>
-                <div class="flex gap-3 pt-2">
+                <div class="flex gap-3 pt-1">
                     <button id="btn-delete-ag" onclick="deleteAppointment()" class="hidden px-5 py-3.5 bg-red-50 text-red-600 rounded-2xl active:scale-95 transition"><i class="fas fa-trash"></i></button>
-                    <button onclick="saveAppointment()" class="flex-1 py-3.5 bg-indigo-600 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva</button>
+                    <button onclick="saveAppointment()" class="flex-1 py-3.5 bg-indigo-600 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Appuntamento</button>
                 </div>
             </div>
         </div>
 
         <!-- ==================== MODALE CHECKLIST ==================== -->
-        <div id="todo-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-            <div class="bg-white rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+        <div id="todo-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[60] hidden items-end sm:items-center justify-center sm:p-4">
+            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto sm:hidden"></div>
                 <div class="flex justify-between items-center">
-                    <h3 id="todo-modal-title" class="font-black text-xl text-slate-900">Nuova Voce</h3>
-                    <button onclick="closeModal('todo-modal')" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                    <h3 id="todo-modal-title" class="font-black text-xl text-slate-900">Nuova Attività</h3>
+                    <button onclick="closeModal('todo-modal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fas fa-times"></i></button>
                 </div>
                 <input type="hidden" id="td-id">
                 <div class="space-y-3">
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Cosa fare</label>
-                        <input type="text" id="td-title" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none" placeholder="Es. Comprare vitamina D">
+                        <input type="text" id="td-title" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-emerald-400" placeholder="Es. Comprare vitamina D">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Categoria</label>
-                            <select id="td-cat" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none bg-white">
+                            <select id="td-cat" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none bg-white focus:border-emerald-400">
                                 <option value="Salute">Salute</option>
                                 <option value="Acquisti">Acquisti</option>
                                 <option value="Burocrazia">Burocrazia</option>
@@ -316,17 +374,17 @@
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Scadenza</label>
-                            <input type="date" id="td-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none">
+                            <input type="date" id="td-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-emerald-400">
                         </div>
                     </div>
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Note (opzionale)</label>
-                        <textarea id="td-notes" rows="2" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none resize-none" placeholder="Dettagli..."></textarea>
+                        <textarea id="td-notes" rows="2" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none resize-none focus:border-emerald-400" placeholder="Dettagli..."></textarea>
                     </div>
                 </div>
-                <div class="flex gap-3 pt-2">
+                <div class="flex gap-3 pt-1">
                     <button id="btn-delete-td" onclick="deleteTodo()" class="hidden px-5 py-3.5 bg-red-50 text-red-600 rounded-2xl active:scale-95 transition"><i class="fas fa-trash"></i></button>
-                    <button onclick="saveTodo()" class="flex-1 py-3.5 bg-emerald-600 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva</button>
+                    <button onclick="saveTodo()" class="flex-1 py-3.5 bg-emerald-600 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Attività</button>
                 </div>
             </div>
         </div>
@@ -334,14 +392,14 @@
         <!-- PANNELLO IMPOSTAZIONI -->
         <div id="settings-panel" class="absolute inset-0 bg-white z-[70] hidden flex-col">
             <header class="p-5 border-b border-slate-100 flex items-center gap-4">
-                <button onclick="toggleSettings()" class="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center active:scale-90 transition">
+                <button onclick="toggleSettings()" class="w-10 h-10 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center active:scale-90 transition">
                     <i class="fas fa-arrow-left text-slate-900"></i>
                 </button>
                 <h2 class="font-black text-xl text-slate-900">Impostazioni</h2>
             </header>
             <div class="p-6 flex-1 flex flex-col justify-between">
                 <div class="space-y-3">
-                    <button onclick="toggleSettings(); openProfileModal();" class="w-full p-4 bg-slate-50 rounded-2xl flex items-center justify-between font-bold text-slate-800 active:scale-[0.99] transition">
+                    <button onclick="toggleSettings(); openProfileModal();" class="w-full p-4 bg-slate-50 rounded-2xl flex items-center justify-between font-bold text-slate-800 active:scale-[0.99] transition border border-slate-100">
                         <span><i class="fas fa-baby text-rose-500 mr-3"></i>Modifica dati alla nascita</span>
                         <i class="fas fa-chevron-right text-slate-300"></i>
                     </button>
@@ -380,8 +438,9 @@
         let todos = [];
 
         let chartInstance = null;
+        let currentTab = 'growth';
         let currentMetric = 'weight';
-        let currentRange = 'all';
+        let currentRange = '6w';
         let agendaFilter = 'upcoming';
         let todoFilterDone = false;
 
@@ -398,7 +457,8 @@
             p85: [51.1, 55.7, 59.2, 62.0, 64.4, 66.4, 68.1, 72.7, 76.7, 80.5, 84.0, 90.0, 95.1, 99.1, 103.3, 107.3, 111.1, 114.7]
         };
 
-        function interpolateWHO(ageMonths, table) {
+        function interpolateWHO(ageDays, table) {
+            const ageMonths = ageDays / 30.4375;
             if (ageMonths < 0 || ageMonths > 60) return null;
             for (let i = 0; i < WHO_MONTHS.length - 1; i++) {
                 const m1 = WHO_MONTHS[i], m2 = WHO_MONTHS[i + 1];
@@ -408,6 +468,24 @@
                 }
             }
             return null;
+        }
+
+        // Curva attesa personalizzata nelle prime 6 settimane (0-42 giorni)
+        function calcExpectedFromBirth(day, metric) {
+            if (day < 0 || day > 42) return null;
+            if (metric === 'weight') {
+                const bw = Number(profile.birthWeight);
+                if (!bw) return null;
+                if (day <= 4) return Number((bw * (1 - 0.055 * (day / 4))).toFixed(3));
+                if (day <= 10) return Number((bw * (0.945 + 0.055 * ((day - 4) / 6))).toFixed(3));
+                // Dopo giorno 10: ~25g al giorno (175g/settimana)
+                return Number((bw + (day - 10) * 0.025).toFixed(3));
+            } else {
+                const bl = Number(profile.birthLength);
+                if (!bl) return null;
+                // Circa +0.85 cm a settimana nelle prime 6 settimane
+                return Number((bl + (day / 7) * 0.85).toFixed(1));
+            }
         }
 
         // ==================== AUTENTICAZIONE ====================
@@ -423,7 +501,7 @@
                         localStorage.removeItem('mondi_unlocked');
                         location.reload();
                     });
-            }, 250);
+            }, 220);
         }
 
         document.getElementById('btn-verify-pin').addEventListener('click', () => {
@@ -477,6 +555,7 @@
             userRef.collection('mondi_profile').doc('main').onSnapshot(doc => {
                 if (doc.exists) profile = doc.data();
                 renderProfile();
+                renderMeasurements();
                 renderGrowthChart();
             });
 
@@ -497,32 +576,44 @@
             });
         }
 
-        // ==================== NAVIGAZIONE TAB ====================
+        // ==================== NAVIGAZIONE & FAB ====================
         function switchTab(tab) {
+            currentTab = tab;
+            const styles = {
+                growth: { active: 'bg-rose-50 text-rose-600', title: 'Crescita', fabLabel: 'Misurazione', fabBg: 'from-rose-500 to-pink-500 shadow-rose-300/60' },
+                agenda: { active: 'bg-indigo-50 text-indigo-600', title: 'Agenda', fabLabel: 'Appuntamento', fabBg: 'from-indigo-500 to-blue-600 shadow-indigo-300/60' },
+                todo: { active: 'bg-emerald-50 text-emerald-600', title: 'Checklist', fabLabel: 'Attività', fabBg: 'from-emerald-500 to-teal-600 shadow-emerald-300/60' }
+            };
+
             ['growth', 'agenda', 'todo'].forEach(t => {
                 document.getElementById('section-' + t).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById('tab-' + t);
-                btn.className = "flex flex-col items-center gap-1 transition " + (
-                    t === tab
-                        ? (t === 'growth' ? 'text-rose-500' : t === 'agenda' ? 'text-indigo-600' : 'text-emerald-600')
-                        : 'text-slate-400'
-                );
+                btn.className = "flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl transition-all " + (t === tab ? styles[t].active : 'text-slate-400');
             });
-            const titles = { growth: 'Crescita', agenda: 'Agenda', todo: 'Checklist' };
-            document.getElementById('section-title').textContent = titles[tab];
+
+            document.getElementById('section-title').textContent = styles[tab].title;
+            document.getElementById('fab-label').textContent = styles[tab].fabLabel;
+            document.getElementById('main-fab').className = `absolute bottom-24 right-4 z-30 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-gradient-to-r ${styles[tab].fabBg} text-white font-bold text-sm shadow-lg active:scale-95 transition-all`;
+        }
+
+        function handleFabClick() {
+            if (currentTab === 'growth') openMeasureModal();
+            else if (currentTab === 'agenda') openAgendaModal();
+            else openTodoModal();
         }
 
         // ==================== PROFILO & CRESCITA ====================
         function formatAge(dobStr) {
-            if (!dobStr) return "Imposta la data di nascita";
+            if (!dobStr) return "Tocca la matita per impostare la data di nascita";
             const dob = new Date(dobStr + 'T00:00:00');
             const now = new Date();
-            const diffDays = Math.floor((now - dob) / (1000 * 60 * 60 * 24));
+            const diffDays = Math.floor((now - dob) / 86400000);
             if (diffDays < 0) return "In arrivo";
+            if (diffDays === 0) return "Nata oggi!";
             if (diffDays < 60) {
                 const w = Math.floor(diffDays / 7);
                 const d = diffDays % 7;
-                return `${w} sett. e ${d} gg (${diffDays} giorni)`;
+                return w > 0 ? `${w} sett. e ${d} gg (${diffDays} giorni)` : `${diffDays} giorni`;
             }
             const months = Math.floor(diffDays / 30.4375);
             if (months < 24) return `${months} mesi`;
@@ -531,10 +622,27 @@
             return `${years} anni e ${remMonths} mesi`;
         }
 
+        function formatDaysShort(days) {
+            days = Math.round(days);
+            if (days <= 0) return 'Nascita';
+            if (days < 60) {
+                const w = Math.floor(days / 7);
+                const d = days % 7;
+                if (d === 0) return `${w}ª sett.`;
+                return w > 0 ? `${w}s ${d}g` : `${days}g`;
+            }
+            const m = Math.round(days / 30.4375);
+            if (m < 24) return `${m} mesi`;
+            const y = Math.floor(m / 12);
+            const rm = m % 12;
+            return rm > 0 ? `${y}a ${rm}m` : `${y} anni`;
+        }
+
         function renderProfile() {
             document.getElementById('profile-name-display').textContent = profile.name || "La mia bimba";
             document.getElementById('header-subtitle').textContent = profile.name ? `MonDì • ${profile.name}` : "MonDì";
             document.getElementById('profile-age-display').textContent = formatAge(profile.dob);
+            document.getElementById('dob-warning').classList.toggle('hidden', Boolean(profile.dob));
         }
 
         function openProfileModal() {
@@ -554,6 +662,15 @@
             };
             await db.collection('users').doc(auth.currentUser.uid).collection('mondi_profile').doc('main').set(data);
             closeModal('profile-modal');
+        }
+
+        function getReferenceDob() {
+            if (profile.dob) return profile.dob;
+            if (measurements.length > 0) {
+                const sorted = [...measurements].sort((a, b) => a.date.localeCompare(b.date));
+                return sorted[0].date;
+            }
+            return new Date().toISOString().slice(0, 10);
         }
 
         function getAllPoints() {
@@ -576,14 +693,32 @@
         function renderMeasurements() {
             const container = document.getElementById('measurements-list');
             const sortedDesc = [...measurements].sort((a, b) => b.date.localeCompare(a.date));
+            document.getElementById('measurements-count').textContent = sortedDesc.length;
 
             const latestW = sortedDesc.find(m => m.weight)?.weight ?? profile.birthWeight;
             const latestL = sortedDesc.find(m => m.length)?.length ?? profile.birthLength;
+
             document.getElementById('latest-weight').textContent = latestW ? `${Number(latestW).toFixed(3)} kg` : '--';
             document.getElementById('latest-length').textContent = latestL ? `${Number(latestL).toFixed(1)} cm` : '--';
 
+            if (latestW && profile.birthWeight && sortedDesc.find(m => m.weight)) {
+                const diffG = Math.round((Number(latestW) - Number(profile.birthWeight)) * 1000);
+                const sign = diffG >= 0 ? '+' : '';
+                document.getElementById('delta-weight').innerHTML = `<span class="${diffG >= 0 ? 'text-emerald-600' : 'text-amber-600'}">${sign}${diffG} g</span> dalla nascita`;
+            } else {
+                document.getElementById('delta-weight').textContent = profile.birthWeight ? `Alla nascita: ${Number(profile.birthWeight).toFixed(3)} kg` : 'Alla nascita: --';
+            }
+
+            if (latestL && profile.birthLength && sortedDesc.find(m => m.length)) {
+                const diffC = (Number(latestL) - Number(profile.birthLength)).toFixed(1);
+                const sign = diffC >= 0 ? '+' : '';
+                document.getElementById('delta-length').innerHTML = `<span class="text-indigo-600">${sign}${diffC} cm</span> dalla nascita`;
+            } else {
+                document.getElementById('delta-length').textContent = profile.birthLength ? `Alla nascita: ${Number(profile.birthLength).toFixed(1)} cm` : 'Alla nascita: --';
+            }
+
             if (sortedDesc.length === 0) {
-                container.innerHTML = '<p class="text-center text-slate-400 text-xs py-4">Nessuna misurazione registrata. Premi + per iniziare.</p>';
+                container.innerHTML = '<p class="text-center text-slate-400 text-xs py-5">Nessuna misurazione ancora registrata.<br>Usa il tasto <b>+ Misurazione</b> qui sotto.</p>';
                 return;
             }
 
@@ -591,15 +726,22 @@
                 const d = m.date.split('-').reverse().join('/');
                 const wTxt = m.weight ? `<span class="font-black text-slate-900">${Number(m.weight).toFixed(3)} kg</span>` : '';
                 const lTxt = m.length ? `<span class="font-bold text-indigo-600">${Number(m.length).toFixed(1)} cm</span>` : '';
-                const sep = (wTxt && lTxt) ? ' <span class="text-slate-300">•</span> ' : '';
+                const sep = (wTxt && lTxt) ? ' <span class="text-slate-300 mx-1">•</span> ' : '';
                 const note = m.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${m.note}</div>` : '';
+
+                let ageBadge = '';
+                if (profile.dob) {
+                    const days = Math.round((new Date(m.date + 'T00:00:00') - new Date(profile.dob + 'T00:00:00')) / 86400000);
+                    if (days >= 0) ageBadge = `<span class="text-[10px] font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-md ml-2">${formatDaysShort(days)}</span>`;
+                }
+
                 return `
-                    <div onclick="openMeasureModal('${m.id}')" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex justify-between items-center cursor-pointer active:scale-[0.99] transition">
+                    <div onclick="openMeasureModal('${m.id}')" class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex justify-between items-center cursor-pointer active:scale-[0.99] transition">
                         <div>
-                            <div class="text-sm">${wTxt}${sep}${lTxt}</div>
+                            <div class="text-sm flex items-center flex-wrap">${wTxt}${sep}${lTxt}${ageBadge}</div>
                             ${note}
                         </div>
-                        <div class="text-[11px] font-bold bg-white px-2.5 py-1 rounded-lg border border-slate-100 text-slate-500">${d}</div>
+                        <div class="text-[11px] font-bold bg-white px-2.5 py-1 rounded-xl border border-slate-100 text-slate-500 shrink-0">${d}</div>
                     </div>
                 `;
             }).join('');
@@ -608,21 +750,22 @@
         function setChartMetric(metric) {
             currentMetric = metric;
             document.getElementById('metric-weight').className = metric === 'weight'
-                ? 'flex-1 py-1.5 text-xs font-bold rounded-lg bg-white text-rose-600 shadow-sm transition'
-                : 'flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-500 transition';
+                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-white text-rose-600 shadow-sm transition'
+                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
             document.getElementById('metric-length').className = metric === 'length'
-                ? 'flex-1 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition'
-                : 'flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-500 transition';
+                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-white text-indigo-600 shadow-sm transition'
+                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
+            document.getElementById('legend-real-dot').className = `w-3 h-1 rounded-full inline-block ${metric === 'weight' ? 'bg-rose-500' : 'bg-indigo-600'}`;
             renderGrowthChart();
         }
 
         function setChartRange(range) {
             currentRange = range;
             document.getElementById('custom-range-box').classList.add('hidden');
-            ['6w', '3m', '1y', 'all', 'custom'].forEach(r => {
+            ['6w', '3m', '1y', '2y', 'all', 'custom'].forEach(r => {
                 document.getElementById('range-' + r).className = r === range
-                    ? 'px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap transition'
-                    : 'px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition';
+                    ? 'px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900 text-white whitespace-nowrap transition'
+                    : 'px-3.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap transition';
             });
             renderGrowthChart();
         }
@@ -634,107 +777,209 @@
 
         function renderGrowthChart() {
             const ctx = document.getElementById('growthChart').getContext('2d');
-            let pts = getAllPoints().filter(p => currentMetric === 'weight' ? p.weight : p.length);
+            const refDobStr = getReferenceDob();
+            const refDob = new Date(refDobStr + 'T00:00:00');
 
-            // Filtro temporale
-            if (currentRange !== 'all' && pts.length > 0) {
-                const refStart = profile.dob ? new Date(profile.dob + 'T00:00:00') : new Date(pts[0].date + 'T00:00:00');
-                if (currentRange === '6w') {
-                    const maxD = new Date(refStart.getTime() + 45 * 86400000).toISOString().slice(0, 10);
-                    pts = pts.filter(p => p.date <= maxD);
-                } else if (currentRange === '3m') {
-                    const maxD = new Date(refStart.getTime() + 95 * 86400000).toISOString().slice(0, 10);
-                    pts = pts.filter(p => p.date <= maxD);
-                } else if (currentRange === '1y') {
-                    const maxD = new Date(refStart.getTime() + 370 * 86400000).toISOString().slice(0, 10);
-                    pts = pts.filter(p => p.date <= maxD);
-                } else if (currentRange === 'custom') {
-                    const f = document.getElementById('filter-from').value;
-                    const t = document.getElementById('filter-to').value;
-                    if (f) pts = pts.filter(p => p.date >= f);
-                    if (t) pts = pts.filter(p => p.date <= t);
+            // Converti tutte le misurazioni reali in punti { x: giorni, y: valore, date }
+            const allReal = getAllPoints()
+                .filter(p => currentMetric === 'weight' ? p.weight : p.length)
+                .map(p => {
+                    const days = (new Date(p.date + 'T00:00:00') - refDob) / 86400000;
+                    return {
+                        x: Math.max(0, Math.round(days)),
+                        y: currentMetric === 'weight' ? Number(p.weight) : Number(p.length),
+                        date: p.date
+                    };
+                })
+                .sort((a, b) => a.x - b.x);
+
+            const maxRealDay = allReal.length > 0 ? allReal[allReal.length - 1].x : 0;
+
+            // Determina finestra temporale in giorni
+            let minDay = 0;
+            let maxDay = 42;
+
+            if (currentRange === '6w') {
+                minDay = 0; maxDay = 42;
+            } else if (currentRange === '3m') {
+                minDay = 0; maxDay = 92;
+            } else if (currentRange === '1y') {
+                minDay = 0; maxDay = 365;
+            } else if (currentRange === '2y') {
+                minDay = 0; maxDay = 730;
+            } else if (currentRange === 'all') {
+                minDay = 0; maxDay = Math.max(42, maxRealDay + 14);
+            } else if (currentRange === 'custom') {
+                const f = document.getElementById('filter-from').value;
+                const t = document.getElementById('filter-to').value;
+                minDay = f ? Math.max(0, Math.round((new Date(f + 'T00:00:00') - refDob) / 86400000)) : 0;
+                maxDay = t ? Math.max(minDay + 7, Math.round((new Date(t + 'T00:00:00') - refDob) / 86400000)) : Math.max(42, maxRealDay + 7);
+            }
+
+            // Griglia continua di giorni per le curve delle medie (sempre fluida!)
+            const whoLimitDay = Math.min(maxDay, 1826); // OMS fino a 5 anni
+            const gridDays = [];
+            if (minDay <= whoLimitDay) {
+                const span = whoLimitDay - minDay;
+                const steps = 36;
+                const stepSize = Math.max(1, span / steps);
+                for (let d = minDay; d < whoLimitDay; d += stepSize) {
+                    gridDays.push(Math.round(d));
+                }
+                if (gridDays[gridDays.length - 1] !== Math.round(whoLimitDay)) {
+                    gridDays.push(Math.round(whoLimitDay));
                 }
             }
 
-            const labels = pts.map(p => p.date.split('-').reverse().slice(0, 2).join('/'));
-            const values = pts.map(p => currentMetric === 'weight' ? Number(p.weight) : Number(p.length));
-
             const whoTable = currentMetric === 'weight' ? WHO_WEIGHT : WHO_LENGTH;
-            const p15 = [], p50 = [], p85 = [];
+            const p85Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p85) }));
+            const p50Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p50) }));
+            const p15Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p15) }));
 
-            pts.forEach(p => {
-                if (!profile.dob) {
-                    p15.push(null); p50.push(null); p85.push(null);
-                } else {
-                    const ageM = (new Date(p.date + 'T00:00:00') - new Date(profile.dob + 'T00:00:00')) / (86400000 * 30.4375);
-                    p15.push(interpolateWHO(ageM, whoTable.p15));
-                    p50.push(interpolateWHO(ageM, whoTable.p50));
-                    p85.push(interpolateWHO(ageM, whoTable.p85));
-                }
-            });
+            // Curva attesa personalizzata dalla nascita (solo su vista 6 settimane se dato nascita presente)
+            const hasBirthMetric = currentMetric === 'weight' ? Boolean(profile.birthWeight) : Boolean(profile.birthLength);
+            const showExpected = currentRange === '6w' && hasBirthMetric;
+            document.getElementById('legend-expected-item').classList.toggle('hidden', !showExpected);
+
+            const expectedData = [];
+            if (showExpected) {
+                [0, 2, 4, 7, 10, 14, 21, 28, 35, 42].forEach(d => {
+                    expectedData.push({ x: d, y: calcExpectedFromBirth(d, currentMetric) });
+                });
+            }
+
+            // Filtra le misurazioni reali nella finestra visibile
+            const visibleReal = allReal.filter(p => p.x >= minDay && p.x <= maxDay);
 
             if (chartInstance) chartInstance.destroy();
 
             const mainColor = currentMetric === 'weight' ? '#f43f5e' : '#4f46e5';
+            const unit = currentMetric === 'weight' ? 'kg' : 'cm';
+
+            const datasets = [
+                {
+                    label: 'OMS 85°',
+                    data: p85Data,
+                    borderColor: 'rgba(148, 163, 184, 0.25)',
+                    borderWidth: 1,
+                    backgroundColor: 'rgba(148, 163, 184, 0.16)',
+                    fill: 2,
+                    pointRadius: 0,
+                    pointHoverRadius: 0,
+                    tension: 0.35
+                },
+                {
+                    label: 'Media OMS (50°)',
+                    data: p50Data,
+                    borderColor: '#64748b',
+                    borderDash: [6, 4],
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    fill: false,
+                    tension: 0.35
+                },
+                {
+                    label: 'OMS 15°',
+                    data: p15Data,
+                    borderColor: 'rgba(148, 163, 184, 0.25)',
+                    borderWidth: 1,
+                    pointRadius: 0,
+                    pointHoverRadius: 0,
+                    fill: false,
+                    tension: 0.35
+                }
+            ];
+
+            if (showExpected) {
+                datasets.push({
+                    label: 'Attesa da nascita',
+                    data: expectedData,
+                    borderColor: '#10b981',
+                    borderDash: [3, 3],
+                    borderWidth: 2.2,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    fill: false,
+                    tension: 0.3
+                });
+            }
+
+            datasets.push({
+                label: currentMetric === 'weight' ? 'Peso reale' : 'Lunghezza reale',
+                data: visibleReal,
+                borderColor: mainColor,
+                backgroundColor: '#ffffff',
+                pointBorderColor: mainColor,
+                pointBorderWidth: 2.5,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                borderWidth: 3,
+                fill: false,
+                tension: 0.2
+            });
 
             chartInstance = new Chart(ctx, {
                 type: 'line',
-                data: {
-                    labels,
-                    datasets: [
-                        {
-                            label: 'OMS 85°',
-                            data: p85,
-                            borderColor: 'transparent',
-                            backgroundColor: 'rgba(148, 163, 184, 0.16)',
-                            fill: '+2',
-                            pointRadius: 0,
-                            tension: 0.35
-                        },
-                        {
-                            label: 'OMS Mediana (50°)',
-                            data: p50,
-                            borderColor: 'rgba(100, 116, 139, 0.5)',
-                            borderDash: [5, 5],
-                            borderWidth: 1.5,
-                            pointRadius: 0,
-                            fill: false,
-                            tension: 0.35
-                        },
-                        {
-                            label: 'OMS 15°',
-                            data: p15,
-                            borderColor: 'transparent',
-                            pointRadius: 0,
-                            fill: false,
-                            tension: 0.35
-                        },
-                        {
-                            label: currentMetric === 'weight' ? 'Peso (kg)' : 'Lunghezza (cm)',
-                            data: values,
-                            borderColor: mainColor,
-                            backgroundColor: mainColor,
-                            borderWidth: 3,
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            fill: false,
-                            tension: 0.25
-                        }
-                    ]
-                },
+                data: { datasets },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
+                    interaction: { mode: 'nearest', axis: 'x', intersect: false },
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            filter: (item) => item.datasetIndex === 1 || item.datasetIndex === 3
+                            backgroundColor: '#0f172a',
+                            titleFont: { family: 'Outfit', size: 12, weight: 'bold' },
+                            bodyFont: { family: 'Outfit', size: 11 },
+                            padding: 10,
+                            cornerRadius: 12,
+                            filter: (item) => item.dataset.label !== 'OMS 85°' && item.dataset.label !== 'OMS 15°',
+                            callbacks: {
+                                title: (items) => {
+                                    if (!items.length) return '';
+                                    const d = Math.round(items[0].parsed.x);
+                                    const dateObj = new Date(refDob.getTime() + d * 86400000);
+                                    const dateStr = profile.dob ? ` • ${dateObj.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}` : '';
+                                    return `${formatDaysShort(d)}${dateStr}`;
+                                },
+                                label: (item) => {
+                                    const val = currentMetric === 'weight' ? item.parsed.y.toFixed(2) : item.parsed.y.toFixed(1);
+                                    return ` ${item.dataset.label}: ${val} ${unit}`;
+                                },
+                                footer: (items) => {
+                                    if (!items.length) return '';
+                                    const d = items[0].parsed.x;
+                                    const lo = interpolateWHO(d, whoTable.p15);
+                                    const hi = interpolateWHO(d, whoTable.p85);
+                                    if (lo && hi) return `Fascia OMS (15°–85°): ${lo} – ${hi} ${unit}`;
+                                    return '';
+                                }
+                            }
                         }
                     },
                     scales: {
-                        x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Outfit' } } },
-                        y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10, family: 'Outfit' } } }
+                        x: {
+                            type: 'linear',
+                            min: minDay,
+                            max: maxDay,
+                            grid: { display: false },
+                            ticks: {
+                                maxTicksLimit: 7,
+                                stepSize: currentRange === '6w' ? 7 : undefined,
+                                font: { size: 10, family: 'Outfit', weight: '600' },
+                                color: '#64748b',
+                                callback: (val) => formatDaysShort(val)
+                            }
+                        },
+                        y: {
+                            grid: { color: '#f1f5f9' },
+                            ticks: {
+                                font: { size: 10, family: 'Outfit', weight: '600' },
+                                color: '#64748b',
+                                callback: (val) => `${val} ${unit}`
+                            }
+                        }
                     }
                 }
             });
@@ -790,11 +1035,11 @@
         function setAgendaFilter(f) {
             agendaFilter = f;
             document.getElementById('btn-agenda-upcoming').className = f === 'upcoming'
-                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition'
-                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
+                ? 'flex-1 py-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm transition'
+                : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition';
             document.getElementById('btn-agenda-past').className = f === 'past'
-                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition'
-                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
+                ? 'flex-1 py-2.5 text-xs font-bold rounded-xl bg-indigo-600 text-white shadow-sm transition'
+                : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition';
             renderAgenda();
         }
 
@@ -810,7 +1055,7 @@
             });
 
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-center text-slate-400 text-sm py-8">Nessun appuntamento ${agendaFilter === 'upcoming' ? 'in programma' : 'passato'}.</p>`;
+                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-100"><i class="far fa-calendar text-3xl text-slate-200 mb-2"></i><p class="text-slate-400 text-sm font-medium">Nessun appuntamento ${agendaFilter === 'upcoming' ? 'in programma' : 'passato'}.</p></div>`;
                 return;
             }
 
@@ -819,15 +1064,15 @@
                 const monthName = new Date(y, m - 1, d).toLocaleString('it', { month: 'short' });
                 return `
                     <div onclick="openAgendaModal('${a.id}')" class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex gap-4 items-start cursor-pointer active:scale-[0.99] transition">
-                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex flex-col items-center justify-center shrink-0">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex flex-col items-center justify-center shrink-0 border border-indigo-100/70">
                             <span class="text-lg font-black leading-none">${d}</span>
-                            <span class="text-[10px] font-bold uppercase">${monthName}</span>
+                            <span class="text-[10px] font-bold uppercase mt-0.5">${monthName}</span>
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="font-bold text-slate-900 truncate">${a.title}</div>
-                            <div class="text-xs text-slate-500 font-medium mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
-                                ${a.time ? `<span><i class="far fa-clock mr-1"></i>${a.time}</span>` : ''}
-                                ${a.place ? `<span><i class="fas fa-location-dot mr-1"></i>${a.place}</span>` : ''}
+                            <div class="text-xs text-slate-500 font-medium mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                                ${a.time ? `<span><i class="far fa-clock mr-1 text-indigo-400"></i>${a.time}</span>` : ''}
+                                ${a.place ? `<span><i class="fas fa-location-dot mr-1 text-indigo-400"></i>${a.place}</span>` : ''}
                             </div>
                             ${a.notes ? `<p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${a.notes}</p>` : ''}
                         </div>
@@ -892,11 +1137,11 @@
         function setTodoFilter(done) {
             todoFilterDone = done;
             document.getElementById('btn-todo-active').className = !done
-                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white transition'
-                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
+                ? 'flex-1 py-2.5 text-xs font-bold rounded-xl bg-emerald-600 text-white shadow-sm transition'
+                : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition';
             document.getElementById('btn-todo-done').className = done
-                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white transition'
-                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
+                ? 'flex-1 py-2.5 text-xs font-bold rounded-xl bg-emerald-600 text-white shadow-sm transition'
+                : 'flex-1 py-2.5 text-xs font-bold rounded-xl text-slate-500 transition';
             renderTodos();
         }
 
@@ -906,7 +1151,7 @@
             list.sort((a, b) => (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31'));
 
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-center text-slate-400 text-sm py-8">${todoFilterDone ? 'Nessuna voce completata.' : 'Tutto fatto! Nessuna voce in sospeso.'}</p>`;
+                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-100"><i class="fas fa-check-double text-3xl text-slate-200 mb-2"></i><p class="text-slate-400 text-sm font-medium">${todoFilterDone ? 'Nessuna attività completata.' : 'Tutto fatto! Nessuna attività in sospeso.'}</p></div>`;
                 return;
             }
 
@@ -920,7 +1165,7 @@
 
             container.innerHTML = list.map(t => {
                 const badgeClass = catColors[t.category] || catColors.Altro;
-                const dTxt = t.dueDate ? `<span class="text-[10px] font-bold text-slate-400">${t.dueDate.split('-').reverse().slice(0, 2).join('/')}</span>` : '';
+                const dTxt = t.dueDate ? `<span class="text-[10px] font-bold text-slate-400"><i class="far fa-calendar mr-1"></i>${t.dueDate.split('-').reverse().slice(0, 2).join('/')}</span>` : '';
                 return `
                     <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-3">
                         <button onclick="toggleTodoDone('${t.id}', ${!t.done})" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'}">
@@ -928,11 +1173,11 @@
                         </button>
                         <div onclick="openTodoModal('${t.id}')" class="flex-1 min-w-0 cursor-pointer">
                             <div class="font-bold text-slate-900 ${t.done ? 'line-through text-slate-400' : ''}">${t.title}</div>
-                            <div class="flex items-center gap-2 mt-1">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${badgeClass}">${t.category || 'Altro'}</span>
+                            <div class="flex items-center gap-2 mt-1.5">
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${t.category || 'Altro'}</span>
                                 ${dTxt}
                             </div>
-                            ${t.notes ? `<p class="text-xs text-slate-400 mt-1">${t.notes}</p>` : ''}
+                            ${t.notes ? `<p class="text-xs text-slate-400 mt-1.5">${t.notes}</p>` : ''}
                         </div>
                     </div>
                 `;
@@ -947,7 +1192,7 @@
             const delBtn = document.getElementById('btn-delete-td');
             if (id) {
                 const t = todos.find(x => x.id === id);
-                document.getElementById('todo-modal-title').textContent = 'Modifica Voce';
+                document.getElementById('todo-modal-title').textContent = 'Modifica Attività';
                 document.getElementById('td-id').value = t.id;
                 document.getElementById('td-title').value = t.title;
                 document.getElementById('td-cat').value = t.category || 'Altro';
@@ -955,7 +1200,7 @@
                 document.getElementById('td-notes').value = t.notes || '';
                 delBtn.classList.remove('hidden');
             } else {
-                document.getElementById('todo-modal-title').textContent = 'Nuova Voce';
+                document.getElementById('todo-modal-title').textContent = 'Nuova Attività';
                 document.getElementById('td-id').value = '';
                 document.getElementById('td-title').value = '';
                 document.getElementById('td-cat').value = 'Salute';
@@ -985,7 +1230,7 @@
         }
 
         async function deleteTodo() {
-            if (!confirm("Eliminare questa voce?")) return;
+            if (!confirm("Eliminare questa attività?")) return;
             const id = document.getElementById('td-id').value;
             await db.collection('users').doc(auth.currentUser.uid).collection('mondi_todos').doc(id).delete();
             closeModal('todo-modal');
