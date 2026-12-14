@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#ffffff">
-    <link rel="apple-touch-icon" href="MLogo.webp">
-    <link rel="icon" type="image/webp" href="MLogo.webp">
+    <link rel="apple-touch-icon" href="logo-mondi.png">
+    <link rel="icon" type="image/png" href="logo-mondi.png">
     <link rel="manifest" href="manifest.json">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -31,7 +31,7 @@
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .glass-header {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
@@ -46,10 +46,16 @@
 </head>
 <body class="text-slate-800 h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden relative">
 
+    <!-- TOAST NOTIFICA -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl transition-all">
+        Copiato!
+    </div>
+
     <!-- SCHERMATA PIN -->
     <div id="auth-screen" class="w-full h-full px-6 flex flex-col items-center text-center z-50 absolute inset-0 justify-center bg-gradient-to-b from-rose-50 via-white to-indigo-50/40 transition-opacity duration-300">
-        <div class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-rose-400 via-pink-500 to-indigo-500 shadow-xl shadow-rose-200 mb-6 flex items-center justify-center text-white text-4xl font-black">
-            M
+        <div class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-rose-400 via-pink-500 to-indigo-500 shadow-xl shadow-rose-200 mb-6 overflow-hidden flex items-center justify-center text-white text-4xl font-black">
+            <img src="logo-mondi.png" alt="MonDì" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <span class="hidden">M</span>
         </div>
         <h1 class="font-black text-4xl mb-1.5 text-slate-900 tracking-tight">MonDì</h1>
         <p class="text-sm text-slate-400 mb-8 font-medium">Inserisci il PIN per continuare</p>
@@ -63,17 +69,20 @@
     <div id="app-screen" class="hidden w-full h-full flex-col max-w-md md:max-w-xl mx-auto relative bg-[#faf9fc] overflow-hidden md:shadow-2xl md:border-x md:border-slate-200/70">
 
         <!-- HEADER -->
-        <header class="px-5 py-3.5 border-b border-slate-100/90 flex justify-between items-center glass-header sticky top-0 z-20 shrink-0">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 to-indigo-500 text-white font-black flex items-center justify-center shadow-md shadow-rose-100 text-lg">
-                    M
+        <header class="px-4 py-3.5 border-b border-slate-100/90 flex justify-between items-center glass-header sticky top-0 z-20 shrink-0">
+            <div onclick="openQuickCard()" class="flex items-center gap-3 cursor-pointer active:opacity-75 transition">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 to-indigo-500 text-white font-black overflow-hidden flex items-center justify-center shadow-md shadow-rose-100 text-lg shrink-0">
+                    <img src="logo-mondi.png" alt="MonDì" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden">M</span>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
                         <h2 id="section-title" class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">Crescita</h2>
                         <span class="w-2 h-2 rounded-full bg-emerald-400" title="Sincronizzato"></span>
                     </div>
-                    <span id="header-subtitle" class="text-[11px] font-semibold text-slate-400">MonDì</span>
+                    <span id="header-subtitle" class="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
+                        MonDì <i class="fas fa-id-card text-[9px] text-rose-400"></i>
+                    </span>
                 </div>
             </div>
             <button onclick="toggleSettings()" class="w-10 h-10 rounded-2xl bg-white border border-slate-200/80 text-slate-600 flex items-center justify-center shadow-sm active:scale-90 transition">
@@ -87,34 +96,45 @@
             <!-- CARD PROFILO BIMBA -->
             <div class="bg-gradient-to-br from-white to-rose-50/50 p-4 rounded-3xl shadow-sm border border-rose-100/80">
                 <div class="flex justify-between items-start mb-3.5">
-                    <div>
+                    <div onclick="openQuickCard()" class="cursor-pointer group flex-1 min-w-0 pr-2">
                         <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-rose-500 bg-rose-50 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-sparkles text-[9px]"></i> Profilo
+                            <i class="fas fa-id-card text-[9px]"></i> Scheda rapida
                         </span>
-                        <h3 id="profile-name-display" class="font-black text-2xl text-slate-900 mt-1 leading-tight">Imposta dati nascita</h3>
-                        <p id="profile-age-display" class="text-xs font-semibold text-slate-500 mt-0.5">Tocca la matita per inserire data e peso alla nascita</p>
+                        <h3 id="profile-name-display" class="font-black text-2xl text-slate-900 mt-1 leading-tight flex items-center gap-2 truncate">
+                            <span>Imposta dati nascita</span>
+                            <i class="fas fa-chevron-right text-xs text-rose-300 group-hover:translate-x-0.5 transition"></i>
+                        </h3>
+                        <p id="profile-age-display" class="text-xs font-semibold text-slate-500 mt-0.5">Tocca il nome per la scheda rapida</p>
                     </div>
-                    <button onclick="openProfileModal()" class="w-10 h-10 rounded-2xl bg-white border border-rose-100 text-rose-500 shadow-sm flex items-center justify-center active:scale-90 transition">
+                    <button onclick="openProfileModal()" class="w-10 h-10 rounded-2xl bg-white border border-rose-100 text-rose-500 shadow-sm flex items-center justify-center active:scale-90 transition shrink-0" title="Modifica profilo">
                         <i class="fas fa-pen text-xs"></i>
                     </button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white/90 p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-white/90 p-3 rounded-2xl border border-slate-100 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase">Ultimo Peso</span>
-                            <i class="fas fa-weight-scale text-rose-400 text-xs"></i>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">Peso</span>
+                            <i class="fas fa-weight-scale text-rose-400 text-[10px]"></i>
                         </div>
-                        <div id="latest-weight" class="text-xl font-black text-slate-900 mt-1">--</div>
-                        <div id="delta-weight" class="text-[11px] font-semibold text-slate-400 mt-0.5">Alla nascita: --</div>
+                        <div id="latest-weight" class="text-base font-black text-slate-900 mt-1 leading-tight">--</div>
+                        <div id="delta-weight" class="text-[10px] font-semibold text-slate-400 mt-0.5 truncate">--</div>
                     </div>
-                    <div class="bg-white/90 p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="bg-white/90 p-3 rounded-2xl border border-slate-100 shadow-sm">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase">Lunghezza</span>
-                            <i class="fas fa-ruler-vertical text-indigo-400 text-xs"></i>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">Lunghezza</span>
+                            <i class="fas fa-ruler-vertical text-indigo-400 text-[10px]"></i>
                         </div>
-                        <div id="latest-length" class="text-xl font-black text-slate-900 mt-1">--</div>
-                        <div id="delta-length" class="text-[11px] font-semibold text-slate-400 mt-0.5">Alla nascita: --</div>
+                        <div id="latest-length" class="text-base font-black text-slate-900 mt-1 leading-tight">--</div>
+                        <div id="delta-length" class="text-[10px] font-semibold text-slate-400 mt-0.5 truncate">--</div>
+                    </div>
+                    <div class="bg-white/90 p-3 rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">Cranio</span>
+                            <i class="fas fa-circle-notch text-amber-400 text-[10px]"></i>
+                        </div>
+                        <div id="latest-head" class="text-base font-black text-slate-900 mt-1 leading-tight">--</div>
+                        <div id="delta-head" class="text-[10px] font-semibold text-slate-400 mt-0.5 truncate">--</div>
                     </div>
                 </div>
             </div>
@@ -127,15 +147,16 @@
 
             <!-- CARD GRAFICO -->
             <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 space-y-3.5">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex bg-slate-100/90 p-1 rounded-2xl flex-1">
-                        <button id="metric-weight" onclick="setChartMetric('weight')" class="flex-1 py-2 text-xs font-bold rounded-xl bg-white text-rose-600 shadow-sm transition">
-                            <i class="fas fa-weight-scale mr-1"></i>Peso (kg)
-                        </button>
-                        <button id="metric-length" onclick="setChartMetric('length')" class="flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition">
-                            <i class="fas fa-ruler-vertical mr-1"></i>Lunghezza (cm)
-                        </button>
-                    </div>
+                <div class="flex bg-slate-100/90 p-1 rounded-2xl gap-1">
+                    <button id="metric-weight" onclick="setChartMetric('weight')" class="flex-1 py-2 text-[11px] font-bold rounded-xl bg-white text-rose-600 shadow-sm transition">
+                        <i class="fas fa-weight-scale mr-1"></i>Peso
+                    </button>
+                    <button id="metric-length" onclick="setChartMetric('length')" class="flex-1 py-2 text-[11px] font-bold rounded-xl text-slate-500 transition">
+                        <i class="fas fa-ruler-vertical mr-1"></i>Lunghezza
+                    </button>
+                    <button id="metric-head" onclick="setChartMetric('head')" class="flex-1 py-2 text-[11px] font-bold rounded-xl text-slate-500 transition">
+                        <i class="fas fa-circle-notch mr-1"></i>Cranio
+                    </button>
                 </div>
 
                 <!-- FILTRI PERIODO -->
@@ -215,6 +236,110 @@
             <div id="todo-list" class="space-y-2.5"></div>
         </main>
 
+        <!-- ==================== 4. SEZIONE REPORT ==================== -->
+        <main id="section-report" class="hidden flex-1 overflow-y-auto pb-28 hide-scrollbar p-4 space-y-4">
+
+            <!-- BARRA AZIONI REPORT -->
+            <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4 rounded-3xl shadow-md space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-rose-300">Riepilogo Pediatra</div>
+                        <h3 id="report-header-name" class="font-black text-xl leading-tight mt-0.5">Report Crescita</h3>
+                        <p id="report-header-age" class="text-xs text-slate-300 font-medium"></p>
+                    </div>
+                    <button onclick="openQuickCard()" class="w-10 h-10 rounded-2xl bg-white/10 text-white flex items-center justify-center active:scale-90 transition" title="Scheda rapida">
+                        <i class="fas fa-id-card"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="shareReportText()" class="py-2.5 px-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fas fa-share-nodes"></i> Condividi
+                    </button>
+                    <button onclick="copyReportText()" class="py-2.5 px-3 rounded-2xl bg-white/15 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="far fa-copy"></i> Copia testo
+                    </button>
+                </div>
+            </div>
+
+            <!-- RITMO DI CRESCITA RECENTE -->
+            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Ritmo di Crescita</h4>
+                    <span id="report-rate-span" class="text-[10px] font-bold text-slate-400">--</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-100/70">
+                        <div class="text-[10px] font-bold text-rose-500 uppercase">Media Giornaliera</div>
+                        <div id="report-g-day" class="text-2xl font-black text-slate-900 mt-1">--</div>
+                        <div class="text-[10px] font-semibold text-slate-500 mt-0.5">ultime pesate</div>
+                    </div>
+                    <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-100/70">
+                        <div class="text-[10px] font-bold text-indigo-500 uppercase">Media Settimanale</div>
+                        <div id="report-g-week" class="text-2xl font-black text-slate-900 mt-1">--</div>
+                        <div class="text-[10px] font-semibold text-slate-500 mt-0.5">stima su 7 giorni</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="bg-slate-50 p-2.5 rounded-xl text-center">
+                        <div class="text-[9px] font-bold text-slate-400 uppercase">Tot. Peso</div>
+                        <div id="report-tot-w" class="text-xs font-black text-slate-800 mt-0.5">--</div>
+                    </div>
+                    <div class="bg-slate-50 p-2.5 rounded-xl text-center">
+                        <div class="text-[9px] font-bold text-slate-400 uppercase">Tot. Lungh.</div>
+                        <div id="report-tot-l" class="text-xs font-black text-slate-800 mt-0.5">--</div>
+                    </div>
+                    <div class="bg-slate-50 p-2.5 rounded-xl text-center">
+                        <div class="text-[9px] font-bold text-slate-400 uppercase">Tot. Cranio</div>
+                        <div id="report-tot-h" class="text-xs font-black text-slate-800 mt-0.5">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEMAFORO PERCENTILI OMS -->
+            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 space-y-3">
+                <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Confronto Percentili OMS</h4>
+                <div id="report-oms-cards" class="space-y-2.5"></div>
+            </div>
+
+            <!-- PROSSIMA VISITA (SE PRESENTE) -->
+            <div id="report-next-visit-card" class="hidden bg-indigo-50/70 p-4 rounded-3xl border border-indigo-100 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Prossimo Appuntamento</div>
+                    <div id="report-next-visit-title" class="font-bold text-slate-900 text-sm truncate mt-0.5"></div>
+                    <div id="report-next-visit-meta" class="text-xs text-slate-500 font-medium"></div>
+                </div>
+                <button onclick="switchTab('agenda')" class="shrink-0 bg-white text-indigo-600 text-[11px] font-bold px-3 py-2 rounded-xl border border-indigo-100 active:scale-95 transition">Apri</button>
+            </div>
+
+            <!-- TABELLA CRONOLOGICA COMPLETA -->
+            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Tabella Misurazioni</h4>
+                    <div class="flex gap-1">
+                        <button onclick="setReportRange('6w')" id="rep-range-6w" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600">6S</button>
+                        <button onclick="setReportRange('3m')" id="rep-range-3m" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600">3M</button>
+                        <button onclick="setReportRange('1y')" id="rep-range-1y" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600">1A</button>
+                        <button onclick="setReportRange('all')" id="rep-range-all" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-900 text-white">Tutto</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto -mx-2 px-2">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 text-[10px] font-extrabold text-slate-400 uppercase">
+                                <th class="py-2 pr-2">Data / Età</th>
+                                <th class="py-2 px-1.5 text-right">Peso</th>
+                                <th class="py-2 px-1.5 text-right">Lungh.</th>
+                                <th class="py-2 pl-1.5 text-right">Cranio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body" class="text-xs divide-y divide-slate-50"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+
         <!-- PULSANTE AGGIUNGI UNICO E ADATTIVO -->
         <button id="main-fab" onclick="handleFabClick()" class="absolute bottom-24 right-4 z-30 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-lg shadow-rose-300/60 active:scale-95 transition-all">
             <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">
@@ -223,52 +348,175 @@
             <span id="fab-label">Misurazione</span>
         </button>
 
-        <!-- BOTTOM NAVIGATION -->
-        <nav class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-100 h-20 flex items-center justify-around px-3 z-30">
-            <button onclick="switchTab('growth')" id="tab-growth" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl bg-rose-50 text-rose-600 transition-all">
+        <!-- BOTTOM NAVIGATION (4 SCHEDE) -->
+        <nav class="shrink-0 bg-white/95 backdrop-blur-md border-t border-slate-100 h-20 flex items-center justify-around px-2 z-30 gap-1">
+            <button onclick="switchTab('growth')" id="tab-growth" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-2xl bg-rose-50 text-rose-600 transition-all">
                 <i class="fas fa-chart-line text-lg"></i>
-                <span class="text-[10px] font-extrabold uppercase tracking-wide">Crescita</span>
+                <span class="text-[9px] font-extrabold uppercase tracking-wide">Crescita</span>
             </button>
-            <button onclick="switchTab('agenda')" id="tab-agenda" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 transition-all">
+            <button onclick="switchTab('agenda')" id="tab-agenda" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400 transition-all">
                 <i class="fas fa-calendar-check text-lg"></i>
-                <span class="text-[10px] font-extrabold uppercase tracking-wide">Agenda</span>
+                <span class="text-[9px] font-extrabold uppercase tracking-wide">Agenda</span>
             </button>
-            <button onclick="switchTab('todo')" id="tab-todo" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 transition-all">
+            <button onclick="switchTab('todo')" id="tab-todo" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400 transition-all">
                 <i class="fas fa-list-check text-lg"></i>
-                <span class="text-[10px] font-extrabold uppercase tracking-wide">Checklist</span>
+                <span class="text-[9px] font-extrabold uppercase tracking-wide">Checklist</span>
+            </button>
+            <button onclick="switchTab('report')" id="tab-report" class="flex-1 flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400 transition-all">
+                <i class="fas fa-file-medical text-lg"></i>
+                <span class="text-[9px] font-extrabold uppercase tracking-wide">Report</span>
             </button>
         </nav>
 
-        <!-- ==================== MODALE PROFILO NASCITA ==================== -->
-        <div id="profile-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[60] hidden items-end sm:items-center justify-center sm:p-4">
-            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md space-y-4">
-                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto sm:hidden"></div>
-                <div class="flex justify-between items-center">
-                    <h3 class="font-black text-xl text-slate-900">Dati alla Nascita</h3>
+        <!-- ==================== SCHEDA RAPIDA BIMBA ==================== -->
+        <div id="quick-card-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[65] hidden items-end sm:items-center justify-center sm:p-4">
+            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md max-h-[90dvh] flex flex-col">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+                <div class="flex justify-between items-start mb-4 shrink-0">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-rose-500">Scheda Rapida</span>
+                        <h3 id="qc-name" class="font-black text-2xl text-slate-900 leading-tight mt-0.5">--</h3>
+                        <p id="qc-dob-age" class="text-xs font-semibold text-slate-500 mt-0.5">--</p>
+                    </div>
+                    <button onclick="closeModal('quick-card-modal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="space-y-3 overflow-y-auto hide-scrollbar flex-1 pr-0.5">
+                    <!-- CODICE FISCALE -->
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase">Codice Fiscale</div>
+                            <div id="qc-cf" class="font-mono font-extrabold text-sm text-slate-900 tracking-wider mt-0.5 truncate">Non impostato</div>
+                        </div>
+                        <button id="qc-copy-cf-btn" onclick="copyText(profile.cf, 'Codice Fiscale copiato!')" class="shrink-0 bg-white border border-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl active:scale-95 transition">
+                            <i class="far fa-copy mr-1"></i>Copia
+                        </button>
+                    </div>
+
+                    <!-- GRUPPO SANGUIGNO & NASCITA -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-100">
+                            <div class="text-[10px] font-bold text-rose-500 uppercase">Gruppo Sanguigno</div>
+                            <div id="qc-blood" class="text-xl font-black text-slate-900 mt-0.5">--</div>
+                        </div>
+                        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                            <div class="text-[10px] font-bold text-slate-400 uppercase">Alla Nascita</div>
+                            <div id="qc-birth-summary" class="text-xs font-bold text-slate-700 mt-1 leading-snug">--</div>
+                        </div>
+                    </div>
+
+                    <!-- PEDIATRA -->
+                    <div class="bg-indigo-50/70 p-3.5 rounded-2xl border border-indigo-100 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-[10px] font-bold text-indigo-500 uppercase">Pediatra / Studio</div>
+                                <div id="qc-ped-name" class="font-bold text-slate-900 text-sm mt-0.5">Non impostato</div>
+                                <div id="qc-ped-phone" class="text-xs font-semibold text-slate-500 mt-0.5">--</div>
+                            </div>
+                            <a id="qc-call-btn" href="#" class="hidden shrink-0 bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm active:scale-95 transition flex items-center gap-1.5">
+                                <i class="fas fa-phone"></i> Chiama
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- NOTE MEDICHE / ALLERGIE (solo se compilate) -->
+                    <div id="qc-medical-box" class="hidden bg-amber-50 p-3.5 rounded-2xl border border-amber-200/80">
+                        <div class="text-[10px] font-bold text-amber-700 uppercase flex items-center gap-1.5">
+                            <i class="fas fa-triangle-exclamation"></i> Note Mediche / Allergie
+                        </div>
+                        <p id="qc-medical-notes" class="text-xs font-semibold text-amber-900 mt-1 whitespace-pre-line"></p>
+                    </div>
+                </div>
+
+                <div class="pt-4 mt-2 border-t border-slate-100 shrink-0">
+                    <button onclick="closeModal('quick-card-modal'); openProfileModal();" class="w-full py-3.5 bg-slate-900 text-white font-bold rounded-2xl active:scale-95 transition text-sm">
+                        <i class="fas fa-pen mr-2"></i>Modifica Dati & Contatti
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODALE PROFILO COMPLETO ==================== -->
+        <div id="profile-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-[65] hidden items-end sm:items-center justify-center sm:p-4">
+            <div class="sheet-enter bg-white rounded-t-[2rem] sm:rounded-3xl p-6 shadow-2xl w-full max-w-md max-h-[90dvh] flex flex-col">
+                <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-3 sm:hidden shrink-0"></div>
+                <div class="flex justify-between items-center mb-4 shrink-0">
+                    <h3 class="font-black text-xl text-slate-900">Profilo & Dati Utili</h3>
                     <button onclick="closeModal('profile-modal')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fas fa-times"></i></button>
                 </div>
-                <div class="space-y-3">
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Nome</label>
-                        <input type="text" id="prof-name" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. Sofia">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Data di nascita</label>
-                        <input type="date" id="prof-dob" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400">
-                    </div>
+
+                <div class="space-y-3 overflow-y-auto hide-scrollbar flex-1 pr-0.5">
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg o g)</label>
-                            <input type="text" inputmode="decimal" id="prof-weight" oninput="updateWeightPreview('prof-weight', 'prof-weight-preview')" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="3.250 o 3250">
-                            <div id="prof-weight-preview" class="text-[10px] font-bold text-emerald-600 mt-1 h-3.5"></div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Nome</label>
+                            <input type="text" id="prof-name" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-sm outline-none focus:border-rose-400" placeholder="Es. Sofia">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lunghezza (cm)</label>
-                            <input type="text" inputmode="decimal" id="prof-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="50.0">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Data di nascita</label>
+                            <input type="date" id="prof-dob" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-sm outline-none focus:border-rose-400">
                         </div>
                     </div>
+
+                    <div class="bg-rose-50/50 p-3 rounded-2xl border border-rose-100 space-y-2.5">
+                        <div class="text-[10px] font-extrabold text-rose-500 uppercase tracking-wider">Misure alla nascita</div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="text-[9px] font-bold text-slate-500 uppercase block mb-1">Peso (kg/g)</label>
+                                <input type="text" inputmode="decimal" id="prof-weight" oninput="updateWeightPreview('prof-weight', 'prof-weight-preview')" class="w-full p-2.5 rounded-xl border border-slate-200 bg-white font-bold text-xs outline-none focus:border-rose-400" placeholder="3250">
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-bold text-slate-500 uppercase block mb-1">Lungh. (cm)</label>
+                                <input type="text" inputmode="decimal" id="prof-length" class="w-full p-2.5 rounded-xl border border-slate-200 bg-white font-bold text-xs outline-none focus:border-rose-400" placeholder="50.0">
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-bold text-slate-500 uppercase block mb-1">Cranio (cm)</label>
+                                <input type="text" inputmode="decimal" id="prof-head" class="w-full p-2.5 rounded-xl border border-slate-200 bg-white font-bold text-xs outline-none focus:border-rose-400" placeholder="34.0">
+                            </div>
+                        </div>
+                        <div id="prof-weight-preview" class="text-[10px] font-bold text-emerald-600 h-3.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="col-span-2">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Codice Fiscale</label>
+                            <input type="text" id="prof-cf" maxlength="16" class="w-full p-3 rounded-2xl border border-slate-200 font-mono font-bold text-xs uppercase outline-none focus:border-rose-400" placeholder="RSSSFA26A41...">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Gruppo Sang.</label>
+                            <select id="prof-blood" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-xs bg-white outline-none focus:border-rose-400">
+                                <option value="">--</option>
+                                <option value="0+">0+</option>
+                                <option value="0-">0-</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Pediatra / Studio</label>
+                            <input type="text" id="prof-ped-name" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-xs outline-none focus:border-indigo-400" placeholder="Dott. Rossi">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Tel. Pediatra</label>
+                            <input type="tel" id="prof-ped-phone" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-xs outline-none focus:border-indigo-400" placeholder="333 1234567">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Note mediche / Allergie (opzionale)</label>
+                        <textarea id="prof-medical" rows="2" class="w-full p-3 rounded-2xl border border-slate-200 font-medium text-xs outline-none resize-none focus:border-amber-400" placeholder="Resta nascosto se lasciato vuoto..."></textarea>
+                    </div>
                 </div>
-                <button onclick="saveProfile()" class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Profilo</button>
+
+                <div class="pt-4 mt-2 border-t border-slate-100 shrink-0">
+                    <button onclick="saveProfile()" class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Profilo</button>
+                </div>
             </div>
         </div>
 
@@ -286,20 +534,24 @@
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Data</label>
                         <input type="date" id="meas-date" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400">
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-3 gap-2.5">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg o g)</label>
-                            <input type="text" inputmode="decimal" id="meas-weight" oninput="updateWeightPreview('meas-weight', 'meas-weight-preview')" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="4.800 o 4800">
-                            <div id="meas-weight-preview" class="text-[10px] font-bold text-emerald-600 mt-1 h-3.5"></div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg/g)</label>
+                            <input type="text" inputmode="decimal" id="meas-weight" oninput="updateWeightPreview('meas-weight', 'meas-weight-preview')" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-sm outline-none focus:border-rose-400" placeholder="4800">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lunghezza (cm)</label>
-                            <input type="text" inputmode="decimal" id="meas-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. 52.5">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lungh. (cm)</label>
+                            <input type="text" inputmode="decimal" id="meas-length" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-sm outline-none focus:border-indigo-400" placeholder="52.5">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Cranio (cm)</label>
+                            <input type="text" inputmode="decimal" id="meas-head" class="w-full p-3 rounded-2xl border border-slate-200 font-bold text-sm outline-none focus:border-amber-400" placeholder="36.5">
                         </div>
                     </div>
+                    <div id="meas-weight-preview" class="text-[10px] font-bold text-emerald-600 -mt-1.5 h-3.5"></div>
                     <div>
                         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Note (opzionale)</label>
-                        <input type="text" id="meas-note" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none focus:border-rose-400" placeholder="Es. Controllo pediatra">
+                        <input type="text" id="meas-note" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none focus:border-rose-400" placeholder="Es. Controllo pediatra / Pesata casa">
                     </div>
                 </div>
                 <div class="flex gap-3 pt-1">
@@ -342,9 +594,14 @@
                         <textarea id="ag-notes" rows="3" class="w-full p-3.5 rounded-2xl border border-slate-200 font-medium outline-none resize-none focus:border-indigo-400" placeholder="Cose da portare o chiedere..."></textarea>
                     </div>
                 </div>
-                <div class="flex gap-3 pt-1">
-                    <button id="btn-delete-ag" onclick="deleteAppointment()" class="hidden px-5 py-3.5 bg-red-50 text-red-600 rounded-2xl active:scale-95 transition"><i class="fas fa-trash"></i></button>
-                    <button onclick="saveAppointment()" class="flex-1 py-3.5 bg-indigo-600 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Appuntamento</button>
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex gap-3">
+                        <button id="btn-delete-ag" onclick="deleteAppointment()" class="hidden px-5 py-3.5 bg-red-50 text-red-600 rounded-2xl active:scale-95 transition"><i class="fas fa-trash"></i></button>
+                        <button onclick="saveAppointment()" class="flex-1 py-3.5 bg-indigo-600 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition">Salva Appuntamento</button>
+                    </div>
+                    <button id="btn-modal-gcal" onclick="openModalEventInCalendar()" class="hidden w-full py-2.5 bg-indigo-50 text-indigo-700 font-bold text-xs rounded-2xl active:scale-95 transition">
+                        <i class="far fa-calendar-plus mr-1.5"></i>Aggiungi a Google Calendar
+                    </button>
                 </div>
             </div>
         </div>
@@ -399,14 +656,30 @@
                 </button>
                 <h2 class="font-black text-xl text-slate-900">Impostazioni</h2>
             </header>
-            <div class="p-6 flex-1 flex flex-col justify-between">
+            <div class="p-6 flex-1 flex flex-col justify-between overflow-y-auto">
                 <div class="space-y-3">
-                    <button onclick="toggleSettings(); openProfileModal();" class="w-full p-4 bg-slate-50 rounded-2xl flex items-center justify-between font-bold text-slate-800 active:scale-[0.99] transition border border-slate-100">
-                        <span><i class="fas fa-baby text-rose-500 mr-3"></i>Modifica dati alla nascita</span>
+                    <button onclick="toggleSettings(); openQuickCard();" class="w-full p-4 bg-slate-50 rounded-2xl flex items-center justify-between font-bold text-slate-800 active:scale-[0.99] transition border border-slate-100">
+                        <span><i class="fas fa-id-card text-indigo-500 mr-3"></i>Apri Scheda Rapida</span>
                         <i class="fas fa-chevron-right text-slate-300"></i>
                     </button>
+                    <button onclick="toggleSettings(); openProfileModal();" class="w-full p-4 bg-slate-50 rounded-2xl flex items-center justify-between font-bold text-slate-800 active:scale-[0.99] transition border border-slate-100">
+                        <span><i class="fas fa-baby text-rose-500 mr-3"></i>Modifica profilo e dati utili</span>
+                        <i class="fas fa-chevron-right text-slate-300"></i>
+                    </button>
+
+                    <div class="pt-4 mt-4 border-t border-slate-100">
+                        <div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">Manutenzione Database</div>
+                        <button id="btn-cleanup-legacy" onclick="cleanupLegacyData()" class="w-full p-4 bg-red-50 rounded-2xl flex items-center justify-between font-bold text-red-600 active:scale-[0.99] transition border border-red-100">
+                            <span class="text-left">
+                                <i class="fas fa-broom mr-2.5"></i>Elimina vecchi dati gestionale
+                                <span class="block text-[10px] font-medium text-red-400 mt-0.5">Svuota spese e vecchi to-do (non tocca MonDì)</span>
+                            </span>
+                            <i class="fas fa-trash-can text-red-400"></i>
+                        </button>
+                    </div>
                 </div>
-                <button onclick="lockApp()" class="w-full py-4 bg-slate-900 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
+
+                <button onclick="lockApp()" class="w-full py-4 mt-6 bg-slate-900 text-white font-bold rounded-2xl shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
                     <i class="fas fa-lock"></i> Blocca App
                 </button>
             </div>
@@ -434,7 +707,10 @@
         const FB_PASS = "-273.15m";
 
         // ==================== STATO GLOBALE ====================
-        let profile = { name: "", dob: "", birthWeight: null, birthLength: null };
+        let profile = {
+            name: "", dob: "", birthWeight: null, birthLength: null, birthHead: null,
+            cf: "", bloodGroup: "", pediatricianName: "", pediatricianPhone: "", medicalNotes: ""
+        };
         let measurements = [];
         let appointments = [];
         let todos = [];
@@ -443,15 +719,43 @@
         let currentTab = 'growth';
         let currentMetric = 'weight';
         let currentRange = '6w';
+        let reportRange = 'all';
         let agendaFilter = 'upcoming';
         let todoFilterDone = false;
 
-        // ==================== HELPER NORMALIZZAZIONE PESO (g <-> kg) ====================
+        // ==================== UTILITY ====================
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+        }
+
+        async function copyText(text, successMsg = 'Copiato!') {
+            if (!text) return showToast('Nessun dato da copiare');
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(successMsg);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast(successMsg);
+            }
+        }
+
         function parseWeightToKg(val) {
             if (val === null || val === undefined || val === '') return null;
             const num = parseFloat(String(val).trim().replace(',', '.'));
             if (isNaN(num) || num <= 0) return null;
-            // Qualsiasi valore > 100 è sicuramente espresso in grammi (es. 3235 -> 3.235 kg)
             return num > 100 ? Number((num / 1000).toFixed(3)) : Number(num.toFixed(3));
         }
 
@@ -465,11 +769,7 @@
             const raw = document.getElementById(inputId).value;
             const el = document.getElementById(previewId);
             const kg = parseWeightToKg(raw);
-            if (!kg) {
-                el.textContent = '';
-            } else {
-                el.textContent = `= ${kg.toFixed(3)} kg (${Math.round(kg * 1000)} g)`;
-            }
+            el.textContent = kg ? `= ${kg.toFixed(3)} kg (${Math.round(kg * 1000)} g)` : '';
         }
 
         // ==================== CURVE OMS FEMMINE (0-60 MESI) ====================
@@ -484,6 +784,17 @@
             p50: [49.1, 53.7, 57.1, 59.8, 62.1, 64.0, 65.7, 70.1, 74.0, 77.5, 80.7, 86.4, 91.2, 95.1, 99.0, 102.7, 106.2, 109.4],
             p85: [51.1, 55.7, 59.2, 62.0, 64.4, 66.4, 68.1, 72.7, 76.7, 80.5, 84.0, 90.0, 95.1, 99.1, 103.3, 107.3, 111.1, 114.7]
         };
+        const WHO_HEAD = {
+            p15: [32.7, 35.3, 37.0, 38.3, 39.3, 40.2, 40.9, 42.5, 43.5, 44.3, 44.8, 45.7, 46.5, 47.0, 47.5, 47.9, 48.2, 48.4],
+            p50: [33.9, 36.5, 38.3, 39.5, 40.6, 41.5, 42.2, 43.8, 44.9, 45.7, 46.2, 47.2, 47.9, 48.5, 49.0, 49.3, 49.6, 49.9],
+            p85: [35.1, 37.8, 39.5, 40.8, 41.9, 42.8, 43.5, 45.2, 46.3, 47.1, 47.7, 48.6, 49.4, 50.0, 50.5, 50.8, 51.1, 51.4]
+        };
+
+        function getWhoTable(metric) {
+            if (metric === 'weight') return WHO_WEIGHT;
+            if (metric === 'length') return WHO_LENGTH;
+            return WHO_HEAD;
+        }
 
         function interpolateWHO(ageDays, table) {
             const ageMonths = ageDays / 30.4375;
@@ -498,7 +809,6 @@
             return null;
         }
 
-        // Curva attesa personalizzata nelle prime 6 settimane (0-42 giorni)
         function calcExpectedFromBirth(day, metric) {
             if (day < 0 || day > 42) return null;
             if (metric === 'weight') {
@@ -507,10 +817,15 @@
                 if (day <= 4) return Number((bw * (1 - 0.055 * (day / 4))).toFixed(3));
                 if (day <= 10) return Number((bw * (0.945 + 0.055 * ((day - 4) / 6))).toFixed(3));
                 return Number((bw + (day - 10) * 0.025).toFixed(3));
-            } else {
+            } else if (metric === 'length') {
                 const bl = parseDecimal(profile.birthLength);
                 if (!bl) return null;
                 return Number((bl + (day / 7) * 0.85).toFixed(1));
+            } else {
+                const bh = parseDecimal(profile.birthHead);
+                if (!bh) return null;
+                const inc = day <= 30 ? (day / 30) * 2.5 : 2.5 + ((day - 30) / 30) * 1.8;
+                return Number((bh + inc).toFixed(1));
             }
         }
 
@@ -571,6 +886,36 @@
             m.classList.add('flex');
         }
 
+        // ==================== PULIZIA VECCHI DATI GESTIONALE ====================
+        async function cleanupLegacyData() {
+            if (!confirm("Vuoi eliminare definitivamente tutti i vecchi dati di spese e to-do del vecchio gestionale? I dati di MonDì non saranno toccati.")) return;
+            const btn = document.getElementById('btn-cleanup-legacy');
+            btn.disabled = true;
+            try {
+                const userRef = db.collection('users').doc(auth.currentUser.uid);
+                const cols = ['expenses_light', 'todos'];
+                let deletedCount = 0;
+
+                for (const colName of cols) {
+                    const snap = await userRef.collection(colName).get();
+                    const docs = snap.docs;
+                    for (let i = 0; i < docs.length; i += 400) {
+                        const batch = db.batch();
+                        docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+                        await batch.commit();
+                        deletedCount += Math.min(400, docs.length - i);
+                    }
+                }
+                alert(deletedCount > 0
+                    ? `Pulizia completata! Eliminati ${deletedCount} vecchi elementi.`
+                    : "Nessun vecchio dato trovato: il database è già pulito!");
+            } catch (err) {
+                alert("Errore durante la pulizia: " + err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
         // ==================== INIZIALIZZAZIONE FIRESTORE ====================
         function initApp() {
             document.getElementById('app-screen').classList.remove('hidden');
@@ -582,14 +927,17 @@
                 if (doc.exists) {
                     const d = doc.data();
                     profile = {
+                        ...profile,
                         ...d,
                         birthWeight: parseWeightToKg(d.birthWeight),
-                        birthLength: parseDecimal(d.birthLength)
+                        birthLength: parseDecimal(d.birthLength),
+                        birthHead: parseDecimal(d.birthHead)
                     };
                 }
                 renderProfile();
                 renderMeasurements();
                 renderGrowthChart();
+                renderReport();
             });
 
             userRef.collection('mondi_measurements').onSnapshot(snap => {
@@ -599,16 +947,19 @@
                         id: d.id,
                         ...data,
                         weight: parseWeightToKg(data.weight),
-                        length: parseDecimal(data.length)
+                        length: parseDecimal(data.length),
+                        head: parseDecimal(data.head)
                     };
                 });
                 renderMeasurements();
                 renderGrowthChart();
+                renderReport();
             });
 
             userRef.collection('mondi_appointments').onSnapshot(snap => {
                 appointments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                 renderAgenda();
+                renderReport();
             });
 
             userRef.collection('mondi_todos').onSnapshot(snap => {
@@ -623,27 +974,36 @@
             const styles = {
                 growth: { active: 'bg-rose-50 text-rose-600', title: 'Crescita', fabLabel: 'Misurazione', fabBg: 'from-rose-500 to-pink-500 shadow-rose-300/60' },
                 agenda: { active: 'bg-indigo-50 text-indigo-600', title: 'Agenda', fabLabel: 'Appuntamento', fabBg: 'from-indigo-500 to-blue-600 shadow-indigo-300/60' },
-                todo: { active: 'bg-emerald-50 text-emerald-600', title: 'Checklist', fabLabel: 'Attività', fabBg: 'from-emerald-500 to-teal-600 shadow-emerald-300/60' }
+                todo: { active: 'bg-emerald-50 text-emerald-600', title: 'Checklist', fabLabel: 'Attività', fabBg: 'from-emerald-500 to-teal-600 shadow-emerald-300/60' },
+                report: { active: 'bg-slate-900 text-white', title: 'Report', fabLabel: '', fabBg: '' }
             };
 
-            ['growth', 'agenda', 'todo'].forEach(t => {
+            ['growth', 'agenda', 'todo', 'report'].forEach(t => {
                 document.getElementById('section-' + t).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById('tab-' + t);
-                btn.className = "flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl transition-all " + (t === tab ? styles[t].active : 'text-slate-400');
+                btn.className = "flex-1 flex flex-col items-center gap-1 py-1.5 rounded-2xl transition-all " + (t === tab ? styles[t].active : 'text-slate-400');
             });
 
             document.getElementById('section-title').textContent = styles[tab].title;
-            document.getElementById('fab-label').textContent = styles[tab].fabLabel;
-            document.getElementById('main-fab').className = `absolute bottom-24 right-4 z-30 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-gradient-to-r ${styles[tab].fabBg} text-white font-bold text-sm shadow-lg active:scale-95 transition-all`;
+
+            const fab = document.getElementById('main-fab');
+            if (tab === 'report') {
+                fab.classList.add('hidden');
+                renderReport();
+            } else {
+                fab.classList.remove('hidden');
+                document.getElementById('fab-label').textContent = styles[tab].fabLabel;
+                fab.className = `absolute bottom-24 right-4 z-30 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-gradient-to-r ${styles[tab].fabBg} text-white font-bold text-sm shadow-lg active:scale-95 transition-all`;
+            }
         }
 
         function handleFabClick() {
             if (currentTab === 'growth') openMeasureModal();
             else if (currentTab === 'agenda') openAgendaModal();
-            else openTodoModal();
+            else if (currentTab === 'todo') openTodoModal();
         }
 
-        // ==================== PROFILO & CRESCITA ====================
+        // ==================== PROFILO & SCHEDA RAPIDA ====================
         function formatAge(dobStr) {
             if (!dobStr) return "Tocca la matita per impostare la data di nascita";
             const dob = new Date(dobStr + 'T00:00:00');
@@ -680,10 +1040,48 @@
         }
 
         function renderProfile() {
-            document.getElementById('profile-name-display').textContent = profile.name || "La mia bimba";
-            document.getElementById('header-subtitle').textContent = profile.name ? `MonDì • ${profile.name}` : "MonDì";
+            const displayName = profile.name || "La mia bimba";
+            document.getElementById('profile-name-display').innerHTML = `<span class="truncate">${escapeHtml(displayName)}</span><i class="fas fa-chevron-right text-xs text-rose-300 shrink-0"></i>`;
+            document.getElementById('header-subtitle').innerHTML = `${escapeHtml(profile.name ? `MonDì • ${profile.name}` : 'MonDì')} <i class="fas fa-id-card text-[9px] text-rose-400"></i>`;
             document.getElementById('profile-age-display').textContent = formatAge(profile.dob);
             document.getElementById('dob-warning').classList.toggle('hidden', Boolean(profile.dob));
+        }
+
+        function openQuickCard() {
+            document.getElementById('qc-name').textContent = profile.name || "La mia bimba";
+            const dobIt = profile.dob ? profile.dob.split('-').reverse().join('/') : 'Data non impostata';
+            document.getElementById('qc-dob-age').textContent = profile.dob ? `Nata il ${dobIt} • ${formatAge(profile.dob)}` : 'Imposta i dati dal pulsante qui sotto';
+
+            document.getElementById('qc-cf').textContent = profile.cf ? profile.cf.toUpperCase() : 'Non impostato';
+            document.getElementById('qc-copy-cf-btn').classList.toggle('hidden', !profile.cf);
+
+            document.getElementById('qc-blood').textContent = profile.bloodGroup || '--';
+
+            const birthParts = [];
+            if (profile.birthWeight) birthParts.push(`${profile.birthWeight.toFixed(3)} kg`);
+            if (profile.birthLength) birthParts.push(`${profile.birthLength.toFixed(1)} cm`);
+            if (profile.birthHead) birthParts.push(`CC ${profile.birthHead.toFixed(1)} cm`);
+            document.getElementById('qc-birth-summary').textContent = birthParts.length ? birthParts.join(' • ') : 'Non impostati';
+
+            document.getElementById('qc-ped-name').textContent = profile.pediatricianName || 'Non impostato';
+            document.getElementById('qc-ped-phone').textContent = profile.pediatricianPhone || 'Nessun numero salvato';
+            const callBtn = document.getElementById('qc-call-btn');
+            if (profile.pediatricianPhone) {
+                callBtn.href = 'tel:' + profile.pediatricianPhone.replace(/[^+\d]/g, '');
+                callBtn.classList.remove('hidden');
+            } else {
+                callBtn.classList.add('hidden');
+            }
+
+            const medBox = document.getElementById('qc-medical-box');
+            if (profile.medicalNotes && profile.medicalNotes.trim()) {
+                document.getElementById('qc-medical-notes').textContent = profile.medicalNotes.trim();
+                medBox.classList.remove('hidden');
+            } else {
+                medBox.classList.add('hidden');
+            }
+
+            openModal('quick-card-modal');
         }
 
         function openProfileModal() {
@@ -691,6 +1089,12 @@
             document.getElementById('prof-dob').value = profile.dob || '';
             document.getElementById('prof-weight').value = profile.birthWeight ? profile.birthWeight.toFixed(3) : '';
             document.getElementById('prof-length').value = profile.birthLength || '';
+            document.getElementById('prof-head').value = profile.birthHead || '';
+            document.getElementById('prof-cf').value = profile.cf || '';
+            document.getElementById('prof-blood').value = profile.bloodGroup || '';
+            document.getElementById('prof-ped-name').value = profile.pediatricianName || '';
+            document.getElementById('prof-ped-phone').value = profile.pediatricianPhone || '';
+            document.getElementById('prof-medical').value = profile.medicalNotes || '';
             updateWeightPreview('prof-weight', 'prof-weight-preview');
             openModal('profile-modal');
         }
@@ -700,12 +1104,20 @@
                 name: document.getElementById('prof-name').value.trim(),
                 dob: document.getElementById('prof-dob').value,
                 birthWeight: parseWeightToKg(document.getElementById('prof-weight').value),
-                birthLength: parseDecimal(document.getElementById('prof-length').value)
+                birthLength: parseDecimal(document.getElementById('prof-length').value),
+                birthHead: parseDecimal(document.getElementById('prof-head').value),
+                cf: document.getElementById('prof-cf').value.trim().toUpperCase(),
+                bloodGroup: document.getElementById('prof-blood').value,
+                pediatricianName: document.getElementById('prof-ped-name').value.trim(),
+                pediatricianPhone: document.getElementById('prof-ped-phone').value.trim(),
+                medicalNotes: document.getElementById('prof-medical').value.trim()
             };
-            await db.collection('users').doc(auth.currentUser.uid).collection('mondi_profile').doc('main').set(data);
+            await db.collection('users').doc(auth.currentUser.uid).collection('mondi_profile').doc('main').set(data, { merge: true });
             closeModal('profile-modal');
+            showToast('Profilo salvato!');
         }
 
+        // ==================== CRESCITA & GRAFICO ====================
         function getReferenceDob() {
             if (profile.dob) return profile.dob;
             if (measurements.length > 0) {
@@ -717,7 +1129,7 @@
 
         function getAllPoints() {
             const pts = [...measurements];
-            if (profile.dob && (profile.birthWeight || profile.birthLength)) {
+            if (profile.dob && (profile.birthWeight || profile.birthLength || profile.birthHead)) {
                 const hasBirth = pts.some(m => m.date === profile.dob);
                 if (!hasBirth) {
                     pts.push({
@@ -725,6 +1137,7 @@
                         date: profile.dob,
                         weight: profile.birthWeight,
                         length: profile.birthLength,
+                        head: profile.birthHead,
                         note: 'Nascita'
                     });
                 }
@@ -739,24 +1152,31 @@
 
             const latestW = sortedDesc.find(m => m.weight)?.weight ?? profile.birthWeight;
             const latestL = sortedDesc.find(m => m.length)?.length ?? profile.birthLength;
+            const latestH = sortedDesc.find(m => m.head)?.head ?? profile.birthHead;
 
             document.getElementById('latest-weight').textContent = latestW ? `${latestW.toFixed(3)} kg` : '--';
             document.getElementById('latest-length').textContent = latestL ? `${latestL.toFixed(1)} cm` : '--';
+            document.getElementById('latest-head').textContent = latestH ? `${latestH.toFixed(1)} cm` : '--';
 
             if (latestW && profile.birthWeight && sortedDesc.find(m => m.weight)) {
                 const diffG = Math.round((latestW - profile.birthWeight) * 1000);
-                const sign = diffG >= 0 ? '+' : '';
-                document.getElementById('delta-weight').innerHTML = `<span class="${diffG >= 0 ? 'text-emerald-600' : 'text-amber-600'}">${sign}${diffG.toLocaleString('it-IT')} g</span> dalla nascita`;
+                document.getElementById('delta-weight').innerHTML = `<span class="${diffG >= 0 ? 'text-emerald-600' : 'text-amber-600'}">${diffG >= 0 ? '+' : ''}${diffG.toLocaleString('it-IT')} g</span>`;
             } else {
-                document.getElementById('delta-weight').textContent = profile.birthWeight ? `Alla nascita: ${profile.birthWeight.toFixed(3)} kg` : 'Alla nascita: --';
+                document.getElementById('delta-weight').textContent = profile.birthWeight ? `Nasc: ${profile.birthWeight.toFixed(2)}` : '--';
             }
 
             if (latestL && profile.birthLength && sortedDesc.find(m => m.length)) {
                 const diffC = (latestL - profile.birthLength).toFixed(1);
-                const sign = diffC >= 0 ? '+' : '';
-                document.getElementById('delta-length').innerHTML = `<span class="text-indigo-600">${sign}${diffC} cm</span> dalla nascita`;
+                document.getElementById('delta-length').innerHTML = `<span class="text-indigo-600">${diffC >= 0 ? '+' : ''}${diffC} cm</span>`;
             } else {
-                document.getElementById('delta-length').textContent = profile.birthLength ? `Alla nascita: ${profile.birthLength.toFixed(1)} cm` : 'Alla nascita: --';
+                document.getElementById('delta-length').textContent = profile.birthLength ? `Nasc: ${profile.birthLength.toFixed(1)}` : '--';
+            }
+
+            if (latestH && profile.birthHead && sortedDesc.find(m => m.head)) {
+                const diffH = (latestH - profile.birthHead).toFixed(1);
+                document.getElementById('delta-head').innerHTML = `<span class="text-amber-600">${diffH >= 0 ? '+' : ''}${diffH} cm</span>`;
+            } else {
+                document.getElementById('delta-head').textContent = profile.birthHead ? `Nasc: ${profile.birthHead.toFixed(1)}` : '--';
             }
 
             if (sortedDesc.length === 0) {
@@ -766,21 +1186,22 @@
 
             container.innerHTML = sortedDesc.map(m => {
                 const d = m.date.split('-').reverse().join('/');
-                const wTxt = m.weight ? `<span class="font-black text-slate-900">${m.weight.toFixed(3)} kg</span>` : '';
-                const lTxt = m.length ? `<span class="font-bold text-indigo-600">${m.length.toFixed(1)} cm</span>` : '';
-                const sep = (wTxt && lTxt) ? ' <span class="text-slate-300 mx-1">•</span> ' : '';
-                const note = m.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${m.note}</div>` : '';
+                const parts = [];
+                if (m.weight) parts.push(`<span class="font-black text-slate-900">${m.weight.toFixed(3)} kg</span>`);
+                if (m.length) parts.push(`<span class="font-bold text-indigo-600">${m.length.toFixed(1)} cm</span>`);
+                if (m.head) parts.push(`<span class="font-bold text-amber-600">CC ${m.head.toFixed(1)}</span>`);
+                const note = m.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(m.note)}</div>` : '';
 
                 let ageBadge = '';
                 if (profile.dob) {
                     const days = Math.round((new Date(m.date + 'T00:00:00') - new Date(profile.dob + 'T00:00:00')) / 86400000);
-                    if (days >= 0) ageBadge = `<span class="text-[10px] font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-md ml-2">${formatDaysShort(days)}</span>`;
+                    if (days >= 0) ageBadge = `<span class="text-[10px] font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-md">${formatDaysShort(days)}</span>`;
                 }
 
                 return `
-                    <div onclick="openMeasureModal('${m.id}')" class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex justify-between items-center cursor-pointer active:scale-[0.99] transition">
-                        <div>
-                            <div class="text-sm flex items-center flex-wrap">${wTxt}${sep}${lTxt}${ageBadge}</div>
+                    <div onclick="openMeasureModal('${m.id}')" class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex justify-between items-center gap-2 cursor-pointer active:scale-[0.99] transition">
+                        <div class="min-w-0">
+                            <div class="text-sm flex items-center flex-wrap gap-x-2 gap-y-1">${parts.join('<span class="text-slate-300">•</span>')} ${ageBadge}</div>
                             ${note}
                         </div>
                         <div class="text-[11px] font-bold bg-white px-2.5 py-1 rounded-xl border border-slate-100 text-slate-500 shrink-0">${d}</div>
@@ -791,13 +1212,17 @@
 
         function setChartMetric(metric) {
             currentMetric = metric;
-            document.getElementById('metric-weight').className = metric === 'weight'
-                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-white text-rose-600 shadow-sm transition'
-                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
-            document.getElementById('metric-length').className = metric === 'length'
-                ? 'flex-1 py-2 text-xs font-bold rounded-xl bg-white text-indigo-600 shadow-sm transition'
-                : 'flex-1 py-2 text-xs font-bold rounded-xl text-slate-500 transition';
-            document.getElementById('legend-real-dot').className = `w-3 h-1 rounded-full inline-block ${metric === 'weight' ? 'bg-rose-500' : 'bg-indigo-600'}`;
+            const activeMap = {
+                weight: 'bg-white text-rose-600 shadow-sm',
+                length: 'bg-white text-indigo-600 shadow-sm',
+                head: 'bg-white text-amber-600 shadow-sm'
+            };
+            const dotMap = { weight: 'bg-rose-500', length: 'bg-indigo-600', head: 'bg-amber-500' };
+
+            ['weight', 'length', 'head'].forEach(m => {
+                document.getElementById('metric-' + m).className = `flex-1 py-2 text-[11px] font-bold rounded-xl transition ${m === metric ? activeMap[m] : 'text-slate-500'}`;
+            });
+            document.getElementById('legend-real-dot').className = `w-3 h-1 rounded-full inline-block ${dotMap[metric]}`;
             renderGrowthChart();
         }
 
@@ -823,33 +1248,22 @@
             const refDob = new Date(refDobStr + 'T00:00:00');
 
             const allReal = getAllPoints()
-                .filter(p => currentMetric === 'weight' ? p.weight : p.length)
+                .filter(p => p[currentMetric])
                 .map(p => {
                     const days = (new Date(p.date + 'T00:00:00') - refDob) / 86400000;
-                    return {
-                        x: Math.max(0, Math.round(days)),
-                        y: currentMetric === 'weight' ? p.weight : p.length,
-                        date: p.date
-                    };
+                    return { x: Math.max(0, Math.round(days)), y: p[currentMetric], date: p.date };
                 })
                 .sort((a, b) => a.x - b.x);
 
             const maxRealDay = allReal.length > 0 ? allReal[allReal.length - 1].x : 0;
 
-            let minDay = 0;
-            let maxDay = 42;
-
-            if (currentRange === '6w') {
-                minDay = 0; maxDay = 42;
-            } else if (currentRange === '3m') {
-                minDay = 0; maxDay = 92;
-            } else if (currentRange === '1y') {
-                minDay = 0; maxDay = 365;
-            } else if (currentRange === '2y') {
-                minDay = 0; maxDay = 730;
-            } else if (currentRange === 'all') {
-                minDay = 0; maxDay = Math.max(42, maxRealDay + 14);
-            } else if (currentRange === 'custom') {
+            let minDay = 0, maxDay = 42;
+            if (currentRange === '6w') { minDay = 0; maxDay = 42; }
+            else if (currentRange === '3m') { minDay = 0; maxDay = 92; }
+            else if (currentRange === '1y') { minDay = 0; maxDay = 365; }
+            else if (currentRange === '2y') { minDay = 0; maxDay = 730; }
+            else if (currentRange === 'all') { minDay = 0; maxDay = Math.max(42, maxRealDay + 14); }
+            else if (currentRange === 'custom') {
                 const f = document.getElementById('filter-from').value;
                 const t = document.getElementById('filter-to').value;
                 minDay = f ? Math.max(0, Math.round((new Date(f + 'T00:00:00') - refDob) / 86400000)) : 0;
@@ -860,22 +1274,17 @@
             const gridDays = [];
             if (minDay <= whoLimitDay) {
                 const span = whoLimitDay - minDay;
-                const steps = 36;
-                const stepSize = Math.max(1, span / steps);
-                for (let d = minDay; d < whoLimitDay; d += stepSize) {
-                    gridDays.push(Math.round(d));
-                }
-                if (gridDays[gridDays.length - 1] !== Math.round(whoLimitDay)) {
-                    gridDays.push(Math.round(whoLimitDay));
-                }
+                const stepSize = Math.max(1, span / 36);
+                for (let d = minDay; d < whoLimitDay; d += stepSize) gridDays.push(Math.round(d));
+                if (gridDays[gridDays.length - 1] !== Math.round(whoLimitDay)) gridDays.push(Math.round(whoLimitDay));
             }
 
-            const whoTable = currentMetric === 'weight' ? WHO_WEIGHT : WHO_LENGTH;
+            const whoTable = getWhoTable(currentMetric);
             const p85Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p85) }));
             const p50Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p50) }));
             const p15Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p15) }));
 
-            const hasBirthMetric = currentMetric === 'weight' ? Boolean(profile.birthWeight) : Boolean(profile.birthLength);
+            const hasBirthMetric = currentMetric === 'weight' ? Boolean(profile.birthWeight) : currentMetric === 'length' ? Boolean(profile.birthLength) : Boolean(profile.birthHead);
             const showExpected = currentRange === '6w' && hasBirthMetric;
             document.getElementById('legend-expected-item').classList.toggle('hidden', !showExpected);
 
@@ -890,60 +1299,23 @@
 
             if (chartInstance) chartInstance.destroy();
 
-            const mainColor = currentMetric === 'weight' ? '#f43f5e' : '#4f46e5';
+            const colorMap = { weight: '#f43f5e', length: '#4f46e5', head: '#d97706' };
+            const labelMap = { weight: 'Peso reale', length: 'Lunghezza reale', head: 'Cranio reale' };
+            const mainColor = colorMap[currentMetric];
             const unit = currentMetric === 'weight' ? 'kg' : 'cm';
 
             const datasets = [
-                {
-                    label: 'OMS 85°',
-                    data: p85Data,
-                    borderColor: 'rgba(148, 163, 184, 0.25)',
-                    borderWidth: 1,
-                    backgroundColor: 'rgba(148, 163, 184, 0.16)',
-                    fill: 2,
-                    pointRadius: 0,
-                    pointHoverRadius: 0,
-                    tension: 0.35
-                },
-                {
-                    label: 'Media OMS (50°)',
-                    data: p50Data,
-                    borderColor: '#64748b',
-                    borderDash: [6, 4],
-                    borderWidth: 2,
-                    pointRadius: 0,
-                    pointHoverRadius: 4,
-                    fill: false,
-                    tension: 0.35
-                },
-                {
-                    label: 'OMS 15°',
-                    data: p15Data,
-                    borderColor: 'rgba(148, 163, 184, 0.25)',
-                    borderWidth: 1,
-                    pointRadius: 0,
-                    pointHoverRadius: 0,
-                    fill: false,
-                    tension: 0.35
-                }
+                { label: 'OMS 85°', data: p85Data, borderColor: 'rgba(148,163,184,0.25)', borderWidth: 1, backgroundColor: 'rgba(148,163,184,0.16)', fill: 2, pointRadius: 0, pointHoverRadius: 0, tension: 0.35 },
+                { label: 'Media OMS (50°)', data: p50Data, borderColor: '#64748b', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, fill: false, tension: 0.35 },
+                { label: 'OMS 15°', data: p15Data, borderColor: 'rgba(148,163,184,0.25)', borderWidth: 1, pointRadius: 0, pointHoverRadius: 0, fill: false, tension: 0.35 }
             ];
 
             if (showExpected) {
-                datasets.push({
-                    label: 'Attesa da nascita',
-                    data: expectedData,
-                    borderColor: '#10b981',
-                    borderDash: [3, 3],
-                    borderWidth: 2.2,
-                    pointRadius: 0,
-                    pointHoverRadius: 4,
-                    fill: false,
-                    tension: 0.3
-                });
+                datasets.push({ label: 'Attesa da nascita', data: expectedData, borderColor: '#10b981', borderDash: [3, 3], borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, fill: false, tension: 0.3 });
             }
 
             datasets.push({
-                label: currentMetric === 'weight' ? 'Peso reale' : 'Lunghezza reale',
+                label: labelMap[currentMetric],
                 data: visibleReal,
                 borderColor: mainColor,
                 backgroundColor: '#ffffff',
@@ -989,8 +1361,7 @@
                                     const d = items[0].parsed.x;
                                     const lo = interpolateWHO(d, whoTable.p15);
                                     const hi = interpolateWHO(d, whoTable.p85);
-                                    if (lo && hi) return `Fascia OMS (15°–85°): ${lo} – ${hi} ${unit}`;
-                                    return '';
+                                    return lo && hi ? `Fascia OMS (15°–85°): ${lo} – ${hi} ${unit}` : '';
                                 }
                             }
                         }
@@ -1024,13 +1395,15 @@
 
         function openMeasureModal(id = null) {
             const delBtn = document.getElementById('btn-delete-meas');
-            if (id) {
+            if (id && id !== '__birth__') {
                 const m = measurements.find(x => x.id === id);
+                if (!m) return;
                 document.getElementById('measure-modal-title').textContent = 'Modifica Misurazione';
                 document.getElementById('meas-id').value = m.id;
                 document.getElementById('meas-date').value = m.date;
                 document.getElementById('meas-weight').value = m.weight ? m.weight.toFixed(3) : '';
                 document.getElementById('meas-length').value = m.length || '';
+                document.getElementById('meas-head').value = m.head || '';
                 document.getElementById('meas-note').value = m.note || '';
                 delBtn.classList.remove('hidden');
             } else {
@@ -1039,6 +1412,7 @@
                 document.getElementById('meas-date').value = new Date().toISOString().slice(0, 10);
                 document.getElementById('meas-weight').value = '';
                 document.getElementById('meas-length').value = '';
+                document.getElementById('meas-head').value = '';
                 document.getElementById('meas-note').value = '';
                 delBtn.classList.add('hidden');
             }
@@ -1051,12 +1425,13 @@
             const date = document.getElementById('meas-date').value;
             const weight = parseWeightToKg(document.getElementById('meas-weight').value);
             const length = parseDecimal(document.getElementById('meas-length').value);
+            const head = parseDecimal(document.getElementById('meas-head').value);
             const note = document.getElementById('meas-note').value.trim();
 
-            if (!date || (!weight && !length)) return alert("Inserisci la data e almeno peso o lunghezza.");
+            if (!date || (!weight && !length && !head)) return alert("Inserisci la data e almeno una misura (peso, lunghezza o cranio).");
 
             const ref = db.collection('users').doc(auth.currentUser.uid).collection('mondi_measurements');
-            const data = { date, weight, length, note };
+            const data = { date, weight, length, head, note };
             if (id) await ref.doc(id).update(data);
             else await ref.add(data);
             closeModal('measure-modal');
@@ -1069,7 +1444,48 @@
             closeModal('measure-modal');
         }
 
-        // ==================== AGENDA ====================
+        // ==================== AGENDA + GOOGLE CALENDAR ====================
+        function buildGoogleCalendarUrl(a) {
+            const title = profile.name ? `${profile.name} - ${a.title}` : a.title;
+            const cleanDate = a.date.replace(/-/g, '');
+            let datesParam = '';
+
+            if (a.time) {
+                const [y, m, d] = a.date.split('-').map(Number);
+                const [hh, mm] = a.time.split(':').map(Number);
+                const start = new Date(y, m - 1, d, hh, mm, 0);
+                const end = new Date(start.getTime() + 60 * 60 * 1000);
+                const fmt = dt => `${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}T${String(dt.getHours()).padStart(2,'0')}${String(dt.getMinutes()).padStart(2,'0')}00`;
+                datesParam = `${fmt(start)}/${fmt(end)}`;
+            } else {
+                const [y, m, d] = a.date.split('-').map(Number);
+                const next = new Date(y, m - 1, d + 1);
+                const nextStr = `${next.getFullYear()}${String(next.getMonth()+1).padStart(2,'0')}${String(next.getDate()).padStart(2,'0')}`;
+                datesParam = `${cleanDate}/${nextStr}`;
+            }
+
+            const params = new URLSearchParams({
+                action: 'TEMPLATE',
+                text: title,
+                dates: datesParam,
+                details: a.notes || 'Appuntamento registrato su MonDì',
+                location: a.place || ''
+            });
+            return `https://calendar.google.com/calendar/render?${params.toString()}`;
+        }
+
+        function openModalEventInCalendar() {
+            const a = {
+                title: document.getElementById('ag-title').value.trim() || 'Appuntamento',
+                date: document.getElementById('ag-date').value,
+                time: document.getElementById('ag-time').value,
+                place: document.getElementById('ag-place').value.trim(),
+                notes: document.getElementById('ag-notes').value.trim()
+            };
+            if (!a.date) return alert('Inserisci la data prima di aprire Calendar.');
+            window.open(buildGoogleCalendarUrl(a), '_blank');
+        }
+
         function setAgendaFilter(f) {
             agendaFilter = f;
             document.getElementById('btn-agenda-upcoming').className = f === 'upcoming'
@@ -1100,20 +1516,24 @@
             container.innerHTML = list.map(a => {
                 const [y, m, d] = a.date.split('-');
                 const monthName = new Date(y, m - 1, d).toLocaleString('it', { month: 'short' });
+                const calUrl = buildGoogleCalendarUrl(a);
                 return `
-                    <div onclick="openAgendaModal('${a.id}')" class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex gap-4 items-start cursor-pointer active:scale-[0.99] transition">
+                    <div onclick="openAgendaModal('${a.id}')" class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex gap-3.5 items-start cursor-pointer active:scale-[0.99] transition">
                         <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex flex-col items-center justify-center shrink-0 border border-indigo-100/70">
                             <span class="text-lg font-black leading-none">${d}</span>
                             <span class="text-[10px] font-bold uppercase mt-0.5">${monthName}</span>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="font-bold text-slate-900 truncate">${a.title}</div>
+                            <div class="font-bold text-slate-900 truncate">${escapeHtml(a.title)}</div>
                             <div class="text-xs text-slate-500 font-medium mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
-                                ${a.time ? `<span><i class="far fa-clock mr-1 text-indigo-400"></i>${a.time}</span>` : ''}
-                                ${a.place ? `<span><i class="fas fa-location-dot mr-1 text-indigo-400"></i>${a.place}</span>` : ''}
+                                ${a.time ? `<span><i class="far fa-clock mr-1 text-indigo-400"></i>${escapeHtml(a.time)}</span>` : ''}
+                                ${a.place ? `<span><i class="fas fa-location-dot mr-1 text-indigo-400"></i>${escapeHtml(a.place)}</span>` : ''}
                             </div>
-                            ${a.notes ? `<p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${a.notes}</p>` : ''}
+                            ${a.notes ? `<p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(a.notes)}</p>` : ''}
                         </div>
+                        <a href="${calUrl}" target="_blank" onclick="event.stopPropagation()" title="Salva su Google Calendar" class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 flex items-center justify-center shrink-0 active:scale-90 transition">
+                            <i class="far fa-calendar-plus text-sm"></i>
+                        </a>
                     </div>
                 `;
             }).join('');
@@ -1121,6 +1541,7 @@
 
         function openAgendaModal(id = null) {
             const delBtn = document.getElementById('btn-delete-ag');
+            const calBtn = document.getElementById('btn-modal-gcal');
             if (id) {
                 const a = appointments.find(x => x.id === id);
                 document.getElementById('agenda-modal-title').textContent = 'Modifica Appuntamento';
@@ -1131,6 +1552,7 @@
                 document.getElementById('ag-place').value = a.place || '';
                 document.getElementById('ag-notes').value = a.notes || '';
                 delBtn.classList.remove('hidden');
+                calBtn.classList.remove('hidden');
             } else {
                 document.getElementById('agenda-modal-title').textContent = 'Nuovo Appuntamento';
                 document.getElementById('ag-id').value = '';
@@ -1140,6 +1562,7 @@
                 document.getElementById('ag-place').value = '';
                 document.getElementById('ag-notes').value = '';
                 delBtn.classList.add('hidden');
+                calBtn.classList.add('hidden');
             }
             openModal('agenda-modal');
         }
@@ -1210,12 +1633,12 @@
                             ${t.done ? '<i class="fas fa-check text-[10px]"></i>' : ''}
                         </button>
                         <div onclick="openTodoModal('${t.id}')" class="flex-1 min-w-0 cursor-pointer">
-                            <div class="font-bold text-slate-900 ${t.done ? 'line-through text-slate-400' : ''}">${t.title}</div>
+                            <div class="font-bold text-slate-900 ${t.done ? 'line-through text-slate-400' : ''}">${escapeHtml(t.title)}</div>
                             <div class="flex items-center gap-2 mt-1.5">
-                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${t.category || 'Altro'}</span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${escapeHtml(t.category || 'Altro')}</span>
                                 ${dTxt}
                             </div>
-                            ${t.notes ? `<p class="text-xs text-slate-400 mt-1.5">${t.notes}</p>` : ''}
+                            ${t.notes ? `<p class="text-xs text-slate-400 mt-1.5">${escapeHtml(t.notes)}</p>` : ''}
                         </div>
                     </div>
                 `;
@@ -1272,6 +1695,213 @@
             const id = document.getElementById('td-id').value;
             await db.collection('users').doc(auth.currentUser.uid).collection('mondi_todos').doc(id).delete();
             closeModal('todo-modal');
+        }
+
+        // ==================== REPORT ====================
+        function setReportRange(r) {
+            reportRange = r;
+            ['6w', '3m', '1y', 'all'].forEach(k => {
+                document.getElementById('rep-range-' + k).className = k === r
+                    ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-900 text-white'
+                    : 'px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600';
+            });
+            renderReport();
+        }
+
+        function evaluateOMS(metric, value, dateStr) {
+            if (!value || !profile.dob) return null;
+            const days = Math.round((new Date(dateStr + 'T00:00:00') - new Date(profile.dob + 'T00:00:00')) / 86400000);
+            if (days < 0 || days > 1826) return null;
+            const tbl = getWhoTable(metric);
+            const p15 = interpolateWHO(days, tbl.p15);
+            const p50 = interpolateWHO(days, tbl.p50);
+            const p85 = interpolateWHO(days, tbl.p85);
+            if (!p15 || !p50 || !p85) return null;
+
+            let status = 'Nella media (15°–85°)';
+            let badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            if (value < p15) {
+                status = 'Sotto il 15°';
+                badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+            } else if (value > p85) {
+                status = 'Sopra l\'85°';
+                badgeClass = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+            }
+            return { p15, p50, p85, status, badgeClass, days };
+        }
+
+        function renderReport() {
+            document.getElementById('report-header-name').textContent = profile.name ? `Report • ${profile.name}` : 'Report Crescita';
+            document.getElementById('report-header-age').textContent = profile.dob ? formatAge(profile.dob) : 'Imposta la data di nascita nel profilo';
+
+            const allPts = getAllPoints();
+            const weightPts = allPts.filter(p => p.weight);
+            const lengthPts = allPts.filter(p => p.length);
+            const headPts = allPts.filter(p => p.head);
+
+            // Ritmo di crescita recente (ultime 2 pesate con almeno 1 giorno di distanza)
+            let gDayTxt = '--', gWeekTxt = '--', spanTxt = 'Servono almeno 2 pesate';
+            if (weightPts.length >= 2) {
+                const last = weightPts[weightPts.length - 1];
+                let prev = weightPts[weightPts.length - 2];
+                const diffDays = Math.round((new Date(last.date + 'T00:00:00') - new Date(prev.date + 'T00:00:00')) / 86400000);
+                if (diffDays > 0) {
+                    const diffG = (last.weight - prev.weight) * 1000;
+                    const gDay = Math.round(diffG / diffDays);
+                    const gWeek = Math.round(gDay * 7);
+                    gDayTxt = `${gDay >= 0 ? '+' : ''}${gDay} g/gg`;
+                    gWeekTxt = `${gWeek >= 0 ? '+' : ''}${gWeek} g/sett`;
+                    spanTxt = `Ultimi ${diffDays} giorni`;
+                }
+            }
+            document.getElementById('report-g-day').textContent = gDayTxt;
+            document.getElementById('report-g-week').textContent = gWeekTxt;
+            document.getElementById('report-rate-span').textContent = spanTxt;
+
+            // Delta totali dalla nascita
+            const lastW = weightPts.length ? weightPts[weightPts.length - 1] : null;
+            const lastL = lengthPts.length ? lengthPts[lengthPts.length - 1] : null;
+            const lastH = headPts.length ? headPts[headPts.length - 1] : null;
+
+            document.getElementById('report-tot-w').textContent = (lastW && profile.birthWeight && lastW.id !== '__birth__')
+                ? `${lastW.weight - profile.birthWeight >= 0 ? '+' : ''}${Math.round((lastW.weight - profile.birthWeight) * 1000).toLocaleString('it-IT')} g` : '--';
+            document.getElementById('report-tot-l').textContent = (lastL && profile.birthLength && lastL.id !== '__birth__')
+                ? `${lastL.length - profile.birthLength >= 0 ? '+' : ''}${(lastL.length - profile.birthLength).toFixed(1)} cm` : '--';
+            document.getElementById('report-tot-h').textContent = (lastH && profile.birthHead && lastH.id !== '__birth__')
+                ? `${lastH.head - profile.birthHead >= 0 ? '+' : ''}${(lastH.head - profile.birthHead).toFixed(1)} cm` : '--';
+
+            // Semaforo OMS
+            const omsContainer = document.getElementById('report-oms-cards');
+            const metricsCfg = [
+                { key: 'weight', label: 'Peso', unit: 'kg', fmt: v => v.toFixed(3), pt: lastW, icon: 'fa-weight-scale text-rose-500' },
+                { key: 'length', label: 'Lunghezza', unit: 'cm', fmt: v => v.toFixed(1), pt: lastL, icon: 'fa-ruler-vertical text-indigo-500' },
+                { key: 'head', label: 'Circonferenza cranica', unit: 'cm', fmt: v => v.toFixed(1), pt: lastH, icon: 'fa-circle-notch text-amber-500' }
+            ];
+
+            omsContainer.innerHTML = metricsCfg.map(cfg => {
+                if (!cfg.pt) {
+                    return `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex justify-between items-center text-xs text-slate-400"><span><i class="fas ${cfg.icon} mr-2"></i>${cfg.label}</span><span>Nessun dato</span></div>`;
+                }
+                const val = cfg.pt[cfg.key];
+                const evalOms = evaluateOMS(cfg.key, val, cfg.pt.date);
+                const dIt = cfg.pt.date.split('-').reverse().join('/');
+                const omsLine = evalOms
+                    ? `<div class="text-[11px] text-slate-500 mt-1">Media OMS 50°: <b>${evalOms.p50} ${cfg.unit}</b> • Fascia: ${evalOms.p15}–${evalOms.p85} ${cfg.unit}</div>`
+                    : `<div class="text-[11px] text-slate-400 mt-1">Imposta la data di nascita per il percentile</div>`;
+                const badge = evalOms
+                    ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${evalOms.badgeClass}">${evalOms.status}</span>`
+                    : '';
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-slate-900 text-sm"><i class="fas ${cfg.icon} mr-1.5"></i>${cfg.label}: <span class="font-black">${cfg.fmt(val)} ${cfg.unit}</span></div>
+                            ${badge}
+                        </div>
+                        ${omsLine}
+                        <div class="text-[10px] text-slate-400 mt-0.5">Rilevato il ${dIt}${evalOms ? ` (${formatDaysShort(evalOms.days)})` : ''}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Prossima visita in Agenda
+            const today = new Date().toISOString().slice(0, 10);
+            const nextVisits = appointments.filter(a => a.date >= today).sort((a, b) => `${a.date} ${a.time||''}`.localeCompare(`${b.date} ${b.time||''}`));
+            const visitCard = document.getElementById('report-next-visit-card');
+            if (nextVisits.length > 0) {
+                const nv = nextVisits[0];
+                document.getElementById('report-next-visit-title').textContent = nv.title;
+                document.getElementById('report-next-visit-meta').textContent = `${nv.date.split('-').reverse().join('/')}${nv.time ? ' alle ' + nv.time : ''}${nv.place ? ' • ' + nv.place : ''}`;
+                visitCard.classList.remove('hidden');
+            } else {
+                visitCard.classList.add('hidden');
+            }
+
+            // Tabella cronologica filtrata
+            let tablePts = [...allPts];
+            if (reportRange !== 'all' && profile.dob) {
+                const dobDate = new Date(profile.dob + 'T00:00:00');
+                const limitDays = reportRange === '6w' ? 45 : reportRange === '3m' ? 95 : 370;
+                const maxD = new Date(dobDate.getTime() + limitDays * 86400000).toISOString().slice(0, 10);
+                tablePts = tablePts.filter(p => p.date <= maxD);
+            }
+            tablePts.sort((a, b) => b.date.localeCompare(a.date));
+
+            const tbody = document.getElementById('report-table-body');
+            if (tablePts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">Nessuna misurazione nel periodo selezionato.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = tablePts.map(p => {
+                const dIt = p.date.split('-').reverse().join('/');
+                let ageStr = p.id === '__birth__' ? 'Nascita' : '';
+                if (!ageStr && profile.dob) {
+                    const days = Math.round((new Date(p.date + 'T00:00:00') - new Date(profile.dob + 'T00:00:00')) / 86400000);
+                    if (days >= 0) ageStr = formatDaysShort(days);
+                }
+                const isBirth = p.id === '__birth__';
+                const rowClick = isBirth ? 'openProfileModal()' : `openMeasureModal('${p.id}')`;
+                return `
+                    <tr onclick="${rowClick}" class="${isBirth ? 'bg-rose-50/40' : ''} cursor-pointer hover:bg-slate-50 transition">
+                        <td class="py-2.5 pr-2">
+                            <div class="font-bold text-slate-800">${dIt}</div>
+                            <div class="text-[10px] text-slate-400">${ageStr}${p.note && !isBirth ? ' • ' + escapeHtml(p.note) : ''}</div>
+                        </td>
+                        <td class="py-2.5 px-1.5 text-right font-extrabold text-slate-900 whitespace-nowrap">${p.weight ? p.weight.toFixed(3) : '—'}</td>
+                        <td class="py-2.5 px-1.5 text-right font-bold text-indigo-600 whitespace-nowrap">${p.length ? p.length.toFixed(1) : '—'}</td>
+                        <td class="py-2.5 pl-1.5 text-right font-bold text-amber-600 whitespace-nowrap">${p.head ? p.head.toFixed(1) : '—'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function buildReportSummaryText() {
+            const name = profile.name || 'Bimba';
+            const dobIt = profile.dob ? profile.dob.split('-').reverse().join('/') : '--';
+            const allPts = getAllPoints();
+            const lines = [
+                `📋 REPORT CRESCITA - ${name.toUpperCase()}`,
+                `Data di nascita: ${dobIt} (${profile.dob ? formatAge(profile.dob) : '--'})`
+            ];
+            if (profile.cf) lines.push(`Codice Fiscale: ${profile.cf}`);
+            lines.push('');
+
+            const gDay = document.getElementById('report-g-day').textContent;
+            const gWeek = document.getElementById('report-g-week').textContent;
+            const span = document.getElementById('report-rate-span').textContent;
+            if (gDay !== '--') {
+                lines.push(`📈 Ritmo crescita (${span}): ${gDay} (${gWeek})`);
+                lines.push('');
+            }
+
+            lines.push('📏 STORICO MISURAZIONI:');
+            allPts.forEach(p => {
+                const dIt = p.date.split('-').reverse().join('/');
+                const parts = [];
+                if (p.weight) parts.push(`Peso ${p.weight.toFixed(3)} kg`);
+                if (p.length) parts.push(`Lungh. ${p.length.toFixed(1)} cm`);
+                if (p.head) parts.push(`Cranio ${p.head.toFixed(1)} cm`);
+                const note = p.note ? ` (${p.note})` : '';
+                lines.push(`• ${dIt}: ${parts.join(' | ')}${note}`);
+            });
+
+            return lines.join('\n');
+        }
+
+        function copyReportText() {
+            copyText(buildReportSummaryText(), 'Report copiato negli appunti!');
+        }
+
+        async function shareReportText() {
+            const text = buildReportSummaryText();
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: `Report ${profile.name || 'MonDì'}`, text });
+                } catch {}
+            } else {
+                copyReportText();
+            }
         }
 
         // ==================== SERVICE WORKER ====================
