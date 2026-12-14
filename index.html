@@ -215,7 +215,7 @@
             <div id="todo-list" class="space-y-2.5"></div>
         </main>
 
-        <!-- PULSANTE AGGIUNGI UNICO E ADATTIVO (ANCORATO DENTRO L'APP) -->
+        <!-- PULSANTE AGGIUNGI UNICO E ADATTIVO -->
         <button id="main-fab" onclick="handleFabClick()" class="absolute bottom-24 right-4 z-30 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-sm shadow-lg shadow-rose-300/60 active:scale-95 transition-all">
             <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">
                 <i class="fas fa-plus"></i>
@@ -258,12 +258,13 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso nascita (kg)</label>
-                            <input type="number" step="0.005" inputmode="decimal" id="prof-weight" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="3.250">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg o g)</label>
+                            <input type="text" inputmode="decimal" id="prof-weight" oninput="updateWeightPreview('prof-weight', 'prof-weight-preview')" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="3.250 o 3250">
+                            <div id="prof-weight-preview" class="text-[10px] font-bold text-emerald-600 mt-1 h-3.5"></div>
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lunghezza (cm)</label>
-                            <input type="number" step="0.1" inputmode="decimal" id="prof-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="50.0">
+                            <input type="text" inputmode="decimal" id="prof-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="50.0">
                         </div>
                     </div>
                 </div>
@@ -287,12 +288,13 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg)</label>
-                            <input type="number" step="0.005" inputmode="decimal" id="meas-weight" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. 3.650">
+                            <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peso (kg o g)</label>
+                            <input type="text" inputmode="decimal" id="meas-weight" oninput="updateWeightPreview('meas-weight', 'meas-weight-preview')" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="4.800 o 4800">
+                            <div id="meas-weight-preview" class="text-[10px] font-bold text-emerald-600 mt-1 h-3.5"></div>
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Lunghezza (cm)</label>
-                            <input type="number" step="0.1" inputmode="decimal" id="meas-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. 52.5">
+                            <input type="text" inputmode="decimal" id="meas-length" class="w-full p-3.5 rounded-2xl border border-slate-200 font-bold outline-none focus:border-rose-400" placeholder="Es. 52.5">
                         </div>
                     </div>
                     <div>
@@ -444,6 +446,32 @@
         let agendaFilter = 'upcoming';
         let todoFilterDone = false;
 
+        // ==================== HELPER NORMALIZZAZIONE PESO (g <-> kg) ====================
+        function parseWeightToKg(val) {
+            if (val === null || val === undefined || val === '') return null;
+            const num = parseFloat(String(val).trim().replace(',', '.'));
+            if (isNaN(num) || num <= 0) return null;
+            // Qualsiasi valore > 100 è sicuramente espresso in grammi (es. 3235 -> 3.235 kg)
+            return num > 100 ? Number((num / 1000).toFixed(3)) : Number(num.toFixed(3));
+        }
+
+        function parseDecimal(val) {
+            if (val === null || val === undefined || val === '') return null;
+            const num = parseFloat(String(val).trim().replace(',', '.'));
+            return isNaN(num) || num <= 0 ? null : Number(num.toFixed(1));
+        }
+
+        function updateWeightPreview(inputId, previewId) {
+            const raw = document.getElementById(inputId).value;
+            const el = document.getElementById(previewId);
+            const kg = parseWeightToKg(raw);
+            if (!kg) {
+                el.textContent = '';
+            } else {
+                el.textContent = `= ${kg.toFixed(3)} kg (${Math.round(kg * 1000)} g)`;
+            }
+        }
+
         // ==================== CURVE OMS FEMMINE (0-60 MESI) ====================
         const WHO_MONTHS = [0, 1, 2, 3, 4, 5, 6, 9, 12, 15, 18, 24, 30, 36, 42, 48, 54, 60];
         const WHO_WEIGHT = {
@@ -474,16 +502,14 @@
         function calcExpectedFromBirth(day, metric) {
             if (day < 0 || day > 42) return null;
             if (metric === 'weight') {
-                const bw = Number(profile.birthWeight);
+                const bw = parseWeightToKg(profile.birthWeight);
                 if (!bw) return null;
                 if (day <= 4) return Number((bw * (1 - 0.055 * (day / 4))).toFixed(3));
                 if (day <= 10) return Number((bw * (0.945 + 0.055 * ((day - 4) / 6))).toFixed(3));
-                // Dopo giorno 10: ~25g al giorno (175g/settimana)
                 return Number((bw + (day - 10) * 0.025).toFixed(3));
             } else {
-                const bl = Number(profile.birthLength);
+                const bl = parseDecimal(profile.birthLength);
                 if (!bl) return null;
-                // Circa +0.85 cm a settimana nelle prime 6 settimane
                 return Number((bl + (day / 7) * 0.85).toFixed(1));
             }
         }
@@ -553,14 +579,29 @@
             const userRef = db.collection('users').doc(auth.currentUser.uid);
 
             userRef.collection('mondi_profile').doc('main').onSnapshot(doc => {
-                if (doc.exists) profile = doc.data();
+                if (doc.exists) {
+                    const d = doc.data();
+                    profile = {
+                        ...d,
+                        birthWeight: parseWeightToKg(d.birthWeight),
+                        birthLength: parseDecimal(d.birthLength)
+                    };
+                }
                 renderProfile();
                 renderMeasurements();
                 renderGrowthChart();
             });
 
             userRef.collection('mondi_measurements').onSnapshot(snap => {
-                measurements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                measurements = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        weight: parseWeightToKg(data.weight),
+                        length: parseDecimal(data.length)
+                    };
+                });
                 renderMeasurements();
                 renderGrowthChart();
             });
@@ -648,8 +689,9 @@
         function openProfileModal() {
             document.getElementById('prof-name').value = profile.name || '';
             document.getElementById('prof-dob').value = profile.dob || '';
-            document.getElementById('prof-weight').value = profile.birthWeight || '';
+            document.getElementById('prof-weight').value = profile.birthWeight ? profile.birthWeight.toFixed(3) : '';
             document.getElementById('prof-length').value = profile.birthLength || '';
+            updateWeightPreview('prof-weight', 'prof-weight-preview');
             openModal('profile-modal');
         }
 
@@ -657,8 +699,8 @@
             const data = {
                 name: document.getElementById('prof-name').value.trim(),
                 dob: document.getElementById('prof-dob').value,
-                birthWeight: parseFloat(document.getElementById('prof-weight').value) || null,
-                birthLength: parseFloat(document.getElementById('prof-length').value) || null
+                birthWeight: parseWeightToKg(document.getElementById('prof-weight').value),
+                birthLength: parseDecimal(document.getElementById('prof-length').value)
             };
             await db.collection('users').doc(auth.currentUser.uid).collection('mondi_profile').doc('main').set(data);
             closeModal('profile-modal');
@@ -698,23 +740,23 @@
             const latestW = sortedDesc.find(m => m.weight)?.weight ?? profile.birthWeight;
             const latestL = sortedDesc.find(m => m.length)?.length ?? profile.birthLength;
 
-            document.getElementById('latest-weight').textContent = latestW ? `${Number(latestW).toFixed(3)} kg` : '--';
-            document.getElementById('latest-length').textContent = latestL ? `${Number(latestL).toFixed(1)} cm` : '--';
+            document.getElementById('latest-weight').textContent = latestW ? `${latestW.toFixed(3)} kg` : '--';
+            document.getElementById('latest-length').textContent = latestL ? `${latestL.toFixed(1)} cm` : '--';
 
             if (latestW && profile.birthWeight && sortedDesc.find(m => m.weight)) {
-                const diffG = Math.round((Number(latestW) - Number(profile.birthWeight)) * 1000);
+                const diffG = Math.round((latestW - profile.birthWeight) * 1000);
                 const sign = diffG >= 0 ? '+' : '';
-                document.getElementById('delta-weight').innerHTML = `<span class="${diffG >= 0 ? 'text-emerald-600' : 'text-amber-600'}">${sign}${diffG} g</span> dalla nascita`;
+                document.getElementById('delta-weight').innerHTML = `<span class="${diffG >= 0 ? 'text-emerald-600' : 'text-amber-600'}">${sign}${diffG.toLocaleString('it-IT')} g</span> dalla nascita`;
             } else {
-                document.getElementById('delta-weight').textContent = profile.birthWeight ? `Alla nascita: ${Number(profile.birthWeight).toFixed(3)} kg` : 'Alla nascita: --';
+                document.getElementById('delta-weight').textContent = profile.birthWeight ? `Alla nascita: ${profile.birthWeight.toFixed(3)} kg` : 'Alla nascita: --';
             }
 
             if (latestL && profile.birthLength && sortedDesc.find(m => m.length)) {
-                const diffC = (Number(latestL) - Number(profile.birthLength)).toFixed(1);
+                const diffC = (latestL - profile.birthLength).toFixed(1);
                 const sign = diffC >= 0 ? '+' : '';
                 document.getElementById('delta-length').innerHTML = `<span class="text-indigo-600">${sign}${diffC} cm</span> dalla nascita`;
             } else {
-                document.getElementById('delta-length').textContent = profile.birthLength ? `Alla nascita: ${Number(profile.birthLength).toFixed(1)} cm` : 'Alla nascita: --';
+                document.getElementById('delta-length').textContent = profile.birthLength ? `Alla nascita: ${profile.birthLength.toFixed(1)} cm` : 'Alla nascita: --';
             }
 
             if (sortedDesc.length === 0) {
@@ -724,8 +766,8 @@
 
             container.innerHTML = sortedDesc.map(m => {
                 const d = m.date.split('-').reverse().join('/');
-                const wTxt = m.weight ? `<span class="font-black text-slate-900">${Number(m.weight).toFixed(3)} kg</span>` : '';
-                const lTxt = m.length ? `<span class="font-bold text-indigo-600">${Number(m.length).toFixed(1)} cm</span>` : '';
+                const wTxt = m.weight ? `<span class="font-black text-slate-900">${m.weight.toFixed(3)} kg</span>` : '';
+                const lTxt = m.length ? `<span class="font-bold text-indigo-600">${m.length.toFixed(1)} cm</span>` : '';
                 const sep = (wTxt && lTxt) ? ' <span class="text-slate-300 mx-1">•</span> ' : '';
                 const note = m.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${m.note}</div>` : '';
 
@@ -780,14 +822,13 @@
             const refDobStr = getReferenceDob();
             const refDob = new Date(refDobStr + 'T00:00:00');
 
-            // Converti tutte le misurazioni reali in punti { x: giorni, y: valore, date }
             const allReal = getAllPoints()
                 .filter(p => currentMetric === 'weight' ? p.weight : p.length)
                 .map(p => {
                     const days = (new Date(p.date + 'T00:00:00') - refDob) / 86400000;
                     return {
                         x: Math.max(0, Math.round(days)),
-                        y: currentMetric === 'weight' ? Number(p.weight) : Number(p.length),
+                        y: currentMetric === 'weight' ? p.weight : p.length,
                         date: p.date
                     };
                 })
@@ -795,7 +836,6 @@
 
             const maxRealDay = allReal.length > 0 ? allReal[allReal.length - 1].x : 0;
 
-            // Determina finestra temporale in giorni
             let minDay = 0;
             let maxDay = 42;
 
@@ -816,8 +856,7 @@
                 maxDay = t ? Math.max(minDay + 7, Math.round((new Date(t + 'T00:00:00') - refDob) / 86400000)) : Math.max(42, maxRealDay + 7);
             }
 
-            // Griglia continua di giorni per le curve delle medie (sempre fluida!)
-            const whoLimitDay = Math.min(maxDay, 1826); // OMS fino a 5 anni
+            const whoLimitDay = Math.min(maxDay, 1826);
             const gridDays = [];
             if (minDay <= whoLimitDay) {
                 const span = whoLimitDay - minDay;
@@ -836,7 +875,6 @@
             const p50Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p50) }));
             const p15Data = gridDays.map(d => ({ x: d, y: interpolateWHO(d, whoTable.p15) }));
 
-            // Curva attesa personalizzata dalla nascita (solo su vista 6 settimane se dato nascita presente)
             const hasBirthMetric = currentMetric === 'weight' ? Boolean(profile.birthWeight) : Boolean(profile.birthLength);
             const showExpected = currentRange === '6w' && hasBirthMetric;
             document.getElementById('legend-expected-item').classList.toggle('hidden', !showExpected);
@@ -848,7 +886,6 @@
                 });
             }
 
-            // Filtra le misurazioni reali nella finestra visibile
             const visibleReal = allReal.filter(p => p.x >= minDay && p.x <= maxDay);
 
             if (chartInstance) chartInstance.destroy();
@@ -944,7 +981,7 @@
                                     return `${formatDaysShort(d)}${dateStr}`;
                                 },
                                 label: (item) => {
-                                    const val = currentMetric === 'weight' ? item.parsed.y.toFixed(2) : item.parsed.y.toFixed(1);
+                                    const val = currentMetric === 'weight' ? item.parsed.y.toFixed(3) : item.parsed.y.toFixed(1);
                                     return ` ${item.dataset.label}: ${val} ${unit}`;
                                 },
                                 footer: (items) => {
@@ -992,7 +1029,7 @@
                 document.getElementById('measure-modal-title').textContent = 'Modifica Misurazione';
                 document.getElementById('meas-id').value = m.id;
                 document.getElementById('meas-date').value = m.date;
-                document.getElementById('meas-weight').value = m.weight || '';
+                document.getElementById('meas-weight').value = m.weight ? m.weight.toFixed(3) : '';
                 document.getElementById('meas-length').value = m.length || '';
                 document.getElementById('meas-note').value = m.note || '';
                 delBtn.classList.remove('hidden');
@@ -1005,14 +1042,15 @@
                 document.getElementById('meas-note').value = '';
                 delBtn.classList.add('hidden');
             }
+            updateWeightPreview('meas-weight', 'meas-weight-preview');
             openModal('measure-modal');
         }
 
         async function saveMeasurement() {
             const id = document.getElementById('meas-id').value;
             const date = document.getElementById('meas-date').value;
-            const weight = parseFloat(document.getElementById('meas-weight').value) || null;
-            const length = parseFloat(document.getElementById('meas-length').value) || null;
+            const weight = parseWeightToKg(document.getElementById('meas-weight').value);
+            const length = parseDecimal(document.getElementById('meas-length').value);
             const note = document.getElementById('meas-note').value.trim();
 
             if (!date || (!weight && !length)) return alert("Inserisci la data e almeno peso o lunghezza.");
